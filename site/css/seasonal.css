@@ -1,0 +1,306 @@
+/* Hiring now by season — homepage card + /seasonal page. Preview styles only in this copy. */
+
+/* ----- Homepage pop card (between How it works and Trending skills) ----- */
+.season-home {
+  padding: 1.85rem 0 2.2rem;
+  background: var(--gray-25, #F3F2F1);
+}
+.season-pop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.15rem 1.5rem;
+  align-items: center;
+  padding: 1.75rem 1.8rem 1.7rem 2.05rem;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #001C52 0%, #002970 34%, #003FBC 72%, #1A62E0 100%);
+  color: #fff;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .1) inset,
+    0 20px 44px -14px rgba(0, 28, 82, .75),
+    0 8px 22px -8px rgba(245, 185, 66, .38);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.season-pop:hover,
+.season-pop:focus-visible {
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .16) inset,
+    0 28px 56px -14px rgba(0, 28, 82, .85),
+    0 12px 28px -8px rgba(245, 185, 66, .5);
+}
+.season-pop:focus-visible {
+  outline: 3px solid #F5B942;
+  outline-offset: 3px;
+}
+.season-pop-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: linear-gradient(180deg, #FFE08A 0%, #F5B942 48%, #E0891A 100%);
+  z-index: 1;
+}
+.season-pop-glow {
+  position: absolute;
+  right: -40px;
+  top: -70px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 185, 66, .3), rgba(85, 146, 253, .2) 46%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+.season-pop-body {
+  display: grid;
+  gap: .5rem;
+  justify-items: start;
+  min-width: 0;
+  z-index: 1;
+}
+.season-pop-kicker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .7rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #C5D8FF;
+}
+.season-pop-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  background: #F5B942;
+  color: #1A1200;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+.season-pop-h {
+  display: block;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.12;
+  color: #fff;
+}
+.season-pop-l {
+  display: block;
+  max-width: 40rem;
+  margin: .05rem 0 .15rem;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: #E8EEFF;
+}
+.season-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 52px;
+  min-width: 16.5rem;
+  margin-top: .4rem;
+  padding: .7rem 1.45rem;
+  border-radius: 12px;
+  background: #F5B942;
+  color: #1A1200;
+  font-weight: 800;
+  font-size: 1.02rem;
+  box-shadow: 0 2px 0 #B07610, 0 8px 16px -8px rgba(0, 0, 0, .45);
+}
+.season-pop-btn::after {
+  content: "\2192";
+  font-weight: 800;
+  transition: transform .2s ease;
+}
+.season-pop:hover .season-pop-btn,
+.season-pop:focus-visible .season-pop-btn {
+  background: #FFC85A;
+}
+.season-pop:hover .season-pop-btn::after,
+.season-pop:focus-visible .season-pop-btn::after {
+  transform: translateX(3px);
+}
+.season-pop-art {
+  width: 148px;
+  height: 148px;
+  z-index: 1;
+  filter: drop-shadow(0 10px 18px rgba(0, 20, 60, .35));
+}
+.season-pop-art svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 720px) {
+  .season-home { padding: 1.25rem 0 1.5rem; }
+  .season-pop {
+    grid-template-columns: 1fr;
+    padding: 1.35rem 1.15rem 1.3rem 1.4rem;
+    gap: .7rem;
+  }
+  .season-pop-art {
+    position: absolute;
+    right: .55rem;
+    top: .7rem;
+    width: 64px;
+    height: 64px;
+  }
+  .season-pop-kicker,
+  .season-pop-h { padding-right: 4.4rem; }
+  .season-pop-l { font-size: .95rem; }
+  .season-pop-btn { width: 100%; min-width: 0; }
+}
+@media (max-width: 420px) {
+  .season-pop-art { width: 56px; height: 56px; top: .6rem; right: .4rem; }
+  .season-pop-kicker,
+  .season-pop-h { padding-right: 3.7rem; }
+}
+
+/* ----- /seasonal page ----- */
+.season-page .role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.season-page .role-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: 1.15rem 1.2rem 1.05rem;
+  background: #fff;
+  border: 1px solid var(--line, #E4E2E0);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(45,45,45,.08), 0 4px 12px rgba(45,45,45,.06);
+}
+.season-page .role-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem; }
+.season-page .role-card h3 { margin: 0; font-size: 1.08rem; letter-spacing: -.01em; }
+.season-page .role-card .soc { margin: 0; font-size: .8rem; color: var(--faint, #767676); }
+.season-page .peaks { display: flex; flex-wrap: wrap; gap: .3rem; }
+.season-page .peak-pill {
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: var(--blue-50, #ECF2FF);
+  color: var(--blue-deep, #002970);
+  font-size: .72rem;
+  font-weight: 800;
+}
+.season-page .meta-row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .86rem; color: var(--muted, #595959); }
+.season-page .meta-row strong { color: var(--ink, #2D2D2D); }
+.season-page .note { margin: 0; font-size: .84rem; color: var(--muted, #595959); }
+.season-page .src { margin: 0; font-size: .75rem; color: var(--faint, #767676); }
+.season-page .card-actions { margin-top: auto; padding-top: .4rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.season-page .year-strip {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin: 0 0 1.6rem;
+  padding: .7rem;
+  background: #fff;
+  border: 1px solid var(--line, #E4E2E0);
+  border-radius: 14px;
+}
+.season-page .mo {
+  text-align: center;
+  padding: .45rem .15rem;
+  border-radius: 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--wolf-dark, #606468);
+  background: var(--wolf-tint, #EEF0F1);
+}
+.season-page .mo.on { background: var(--blue, #004FCB); color: #fff; }
+.season-page .mo-lab { display: block; font-size: .62rem; font-weight: 600; opacity: .85; margin-top: 2px; }
+.season-page .search-box {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr auto;
+  gap: .6rem;
+  align-items: end;
+  padding: 1.1rem;
+  background: #fff;
+  border: 1px solid var(--line, #E4E2E0);
+  border-radius: 16px;
+}
+.season-page .search-box label { display: grid; gap: .3rem; font-weight: 800; font-size: .92rem; }
+.season-page .search-box input,
+.season-page .search-box select {
+  width: 100%;
+  min-height: 46px;
+  padding: .5rem .8rem;
+  border: 2px solid #C8D6EE;
+  border-radius: 12px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink, #2D2D2D);
+}
+.season-page .ex-tag {
+  display: inline-block;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: #F3F2F1;
+  color: #5C4400;
+  border: 1px solid #E8D48B;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.season-page .results-panel {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line, #E4E2E0);
+  background: #fff;
+  border-radius: 14px;
+}
+.season-page .results-panel.is-example {
+  border: 1px dashed #C9A227;
+  background: #FFFDF5;
+}
+.season-page .results-panel h3 {
+  margin: 0 0 .35rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.season-page .job-list { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.season-page .job-list li {
+  display: grid;
+  gap: .15rem;
+  padding: .65rem .75rem;
+  background: #fff;
+  border: 1px solid var(--line, #E4E2E0);
+  border-radius: 10px;
+  font-size: .9rem;
+}
+.season-page .job-list a { font-weight: 700; text-decoration: none; }
+.season-page .job-list a:hover { text-decoration: underline; }
+.season-page .job-meta { color: var(--muted, #595959); font-size: .84rem; }
+.season-page .count-line { font-weight: 800; margin: .2rem 0 .5rem; }
+.season-page .sources-block { font-size: .88rem; }
+.season-page .sources-block ol { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.season-page .sources-block a { overflow-wrap: anywhere; }
+.season-page .sec-lede { color: var(--muted, #595959); margin: 0 0 1.4rem; max-width: 42rem; }
+@media (max-width: 980px) {
+  .season-page .role-grid,
+  .season-page .search-box { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .season-page .year-strip { grid-template-columns: repeat(6, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-pop { transition: none; }
+  .season-pop:hover, .season-pop:focus-visible { transform: none; }
+  .season-pop-btn::after { transition: none; }
+  .season-pop:hover .season-pop-btn::after,
+  .season-pop:focus-visible .season-pop-btn::after { transform: none; }
+}

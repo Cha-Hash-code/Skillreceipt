@@ -1,0 +1,207 @@
+/* v65 Plus perks carousel — homepage only. Navy band, reserved height (grid-stacked slides) so the
+   auto-advance cannot cause CLS. Motion is transform/opacity only and starts when the section is in view. */
+
+.plus65 {
+  position: relative; overflow: hidden; color: #fff;
+  padding: 5.25rem 0 5.5rem;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0, 79, 203, .45), transparent 42%),
+    radial-gradient(circle at 92% 100%, rgba(0, 79, 203, .32), transparent 50%),
+    linear-gradient(180deg, #0B2260 0%, #001C52 100%);
+}
+.plus65::before, .plus65::after { content: ""; position: absolute; border-radius: 50%; border: 36px solid rgba(255, 255, 255, .05); pointer-events: none; }
+.plus65::before { width: 420px; height: 420px; right: -140px; top: -180px; }
+.plus65::after { width: 260px; height: 260px; left: -90px; bottom: -130px; }
+.plus65 > .wrap { position: relative; z-index: 1; }
+.plus65 .center-head { margin-bottom: 2.4rem; }
+.plus65 .kicker { color: var(--blue-100, #BFD3FF); }
+.plus65 .kicker::before { background: var(--blue-100, #BFD3FF); }
+.plus65 .center-head h2 { color: #fff; }
+.plus65 .center-head .sub, .plus65 .center-head .sub strong { color: #D3E1FA; }
+.plus65 .center-head .sub strong { font-weight: 800; color: #fff; }
+
+.plus65-stage { max-width: 62rem; margin: 0 auto; }
+.plus65-track {
+  display: grid;
+  min-height: 21rem;
+  touch-action: pan-y;
+}
+.plus65-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.8rem;
+  align-items: center;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(191, 211, 255, .28);
+  border-radius: 22px;
+  padding: 1.35rem 1.6rem;
+  box-shadow: 0 22px 48px -24px rgba(0, 10, 40, .7);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(18px, 0, 0);
+  transition: none;
+}
+.plus65-slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  z-index: 1;
+}
+.plus65-stage.is-in .plus65-slide { transition: opacity .45s ease, transform .45s ease, visibility .45s; }
+.plus65-ill { display: flex; align-items: center; justify-content: center; }
+.plus65-art { width: 100%; max-width: 31rem; height: auto; aspect-ratio: 480 / 340; display: block; overflow: visible; }
+.plus65-copy { color: #EEF3FF; }
+.plus65-copy h3 { margin: .35rem 0 .55rem; font-size: 1.45rem; color: #fff; letter-spacing: -.02em; }
+.plus65-copy p { margin: 0; font-size: 1.02rem; line-height: 1.55; color: #D3E1FA; }
+.plus65-soon {
+  display: inline-block; margin: 0 0 .15rem;
+  padding: .18rem .6rem; border-radius: 999px;
+  background: #fff; color: #001C52;
+  font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+
+.plus65-nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: .85rem; margin: 1.35rem 0 1.6rem;
+}
+.plus65-dir {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .08);
+  color: #fff; cursor: pointer;
+}
+.plus65-dir:hover, .plus65-dir:focus-visible { background: #fff; color: #001C52; outline: none; }
+.plus65-dir svg { width: 18px; height: 18px; display: block; }
+.plus65-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+.plus65-dot {
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 0; background: transparent; cursor: pointer; position: relative;
+}
+.plus65-dot::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: rgba(255, 255, 255, .4);
+}
+.plus65-dot.is-on::after {
+  background: #fff; box-shadow: 0 0 0 4px rgba(191, 211, 255, .35);
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+}
+.plus65-dot:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
+
+.plus65-cta { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-align: center; }
+.plus65-cta .btn { min-width: 15rem; background: #fff; color: #001C52; border-color: #fff; font-weight: 800; }
+.plus65-cta .btn:hover, .plus65-cta .btn:focus-visible { background: var(--blue-50, #ECF2FF); }
+.plus65-cite { margin: 0; font-size: .85rem; color: #B8C9EC; }
+.plus65-cite a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .plus65 { padding: 3.6rem 0 3.9rem; }
+  .plus65-track { min-height: 33rem; }
+  .plus65-slide { grid-template-columns: 1fr; gap: .5rem; padding: .9rem .6rem 1.2rem; }
+  .plus65-copy { padding: 0 .6rem; }
+  .plus65-art { max-width: 24rem; }
+  .plus65-copy h3 { font-size: 1.25rem; }
+  .plus65-cta .btn { min-width: 0; width: 100%; max-width: 20rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plus65-stage.is-in .plus65-slide { transition: none; }
+  .plus65-slide, .plus65-slide.is-on { transform: none; }
+}
+
+
+/* ---- v66 clipart motion (classes p66-* from js/plus66-art.js). Transform/opacity only, started when the
+   carousel is in view and the slide is showing. The un-animated state is each scene's finished picture. ---- */
+.plus65-art [class*="p66-"] { transform-box: fill-box; transform-origin: center; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-tw    { animation: p66-tw 2.6s ease-in-out var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-bob   { animation: p66-bob 4.2s ease-in-out var(--d, 0s) infinite alternate; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-tick  { animation: p66-tick 6s ease-in-out var(--d, 0s) infinite backwards; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-lift  { animation: p66-lift 6s ease-in-out infinite; transform-origin: 100% 100%; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-page  { animation: p66-page 6s ease-in-out infinite; transform-origin: 0 50%; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-ad    { animation: p66-ad 6.4s cubic-bezier(.5, -.4, .6, 1) var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-burst { animation: p66-burst 6.4s ease-out var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-badge { animation: p66-badge 6.4s cubic-bezier(.3, 1.5, .5, 1) var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-note  { animation: p66-note 6s cubic-bezier(.2, 1.1, .4, 1) var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-flapb { animation: p66-flapb 6s ease-in-out infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-flap  { animation: p66-flap 6s ease-in-out infinite; transform-origin: 50% 0; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-letter{ animation: p66-letter 6s ease-in-out infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-ring  { animation: p66-ring 3.4s ease-in-out infinite; transform-origin: 50% 0; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-wave  { animation: p66-wave 3.4s ease-out var(--d, 0s) infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-ping  { animation: p66-ping 3.4s ease-out infinite; transform-origin: center; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-cap   { animation: p66-cap 4.6s ease-in-out infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-tassel{ animation: p66-tassel 2.8s ease-in-out infinite alternate; transform-origin: 0 0; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-lid   { animation: p66-lid 5s ease-in-out infinite; transform-origin: 0 100%; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-wrench{ animation: p66-wrench 5s ease-in-out infinite; }
+.plus65-stage.is-in .plus65-slide.is-on .p66-move  { animation: p66-move 6.6s cubic-bezier(.5, 0, .3, 1) infinite; }
+
+@keyframes p66-tw { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes p66-bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@keyframes p66-tick { 0%, 6% { opacity: 0; transform: scale(.3); } 14% { opacity: 1; transform: scale(1.2); } 20%, 88% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(.6); } }
+@keyframes p66-lift { 0%, 18% { transform: translateY(0) rotate(0); } 32%, 78% { transform: translateY(-10px) rotate(-16deg); } 92%, 100% { transform: translateY(0) rotate(0); } }
+@keyframes p66-page { 0% { opacity: 0; transform: scaleX(1); } 4% { opacity: 1; transform: scaleX(1); } 14% { opacity: 1; transform: scaleX(0); } 26% { opacity: 1; transform: scaleX(-1); } 32%, 100% { opacity: 0; transform: scaleX(-1); } }
+/* ads: visible, shake, pop away, stay gone, then come back at the end of the loop */
+@keyframes p66-ad { 0%, 24% { opacity: 1; transform: scale(1); } 30% { transform: scale(1.08) rotate(-1.5deg); } 36% { transform: scale(1.04) rotate(1.5deg); } 46% { opacity: 0; transform: scale(.05) rotate(10deg); } 47%, 90% { opacity: 0; transform: scale(.05); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes p66-burst { 0%, 35% { opacity: 0; transform: scale(.3); } 42% { opacity: 1; transform: scale(1); } 54%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes p66-badge { 0%, 44% { opacity: 0; transform: scale(.2); } 54% { opacity: 1; transform: scale(1.15); } 60%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.6); } }
+@keyframes p66-note { 0%, 4% { opacity: 0; transform: translateY(-46px); } 12% { opacity: 1; transform: translateY(7px); } 17%, 86% { opacity: 1; transform: translateY(0); } 94%, 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes p66-flap { 0%, 8% { transform: scaleY(1); } 24%, 84% { transform: scaleY(0); } 98%, 100% { transform: scaleY(1); } }
+@keyframes p66-flapb { 0%, 10% { opacity: 0; } 24%, 84% { opacity: 1; } 98%, 100% { opacity: 0; } }
+@keyframes p66-letter { 0%, 10% { transform: translateY(46px); } 30%, 80% { transform: translateY(0); } 98%, 100% { transform: translateY(46px); } }
+@keyframes p66-ring { 0%, 60%, 100% { transform: rotate(0); } 6% { transform: rotate(16deg); } 14% { transform: rotate(-14deg); } 22% { transform: rotate(10deg); } 30% { transform: rotate(-7deg); } 38% { transform: rotate(4deg); } 46% { transform: rotate(-2deg); } }
+@keyframes p66-wave { 0%, 60%, 100% { opacity: 0; transform: scale(.85); } 8% { opacity: .95; transform: scale(1); } 40% { opacity: 0; transform: scale(1.12); } }
+@keyframes p66-ping { 0% { opacity: .9; transform: scale(.7); } 60%, 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes p66-cap { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-14px) rotate(-5deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-6px) rotate(3deg); } }
+@keyframes p66-tassel { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes p66-lid { 0%, 12%, 88%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-20deg); } }
+@keyframes p66-wrench { 0%, 12%, 88%, 100% { transform: translateY(14px); } 34%, 66% { transform: translateY(-6px); } }
+/* tracker card: Applied > Interview > Offer, then loops (generic board, no outcome text) */
+@keyframes p66-move { 0%, 8% { opacity: 1; transform: translateX(0) scale(1); } 13% { transform: translateX(0) scale(1.06); } 24%, 38% { transform: translateX(102px) scale(1); } 43% { transform: translateX(102px) scale(1.06); } 54%, 88% { transform: translateX(204px) scale(1); } 94% { opacity: 1; transform: translateX(204px) scale(1); } 97% { opacity: 0; transform: translateX(204px) scale(1); } 98% { opacity: 0; transform: translateX(0) scale(1); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+
+.plus65-stage.is-in .plus65-slide.is-on :is(.p66-ad, .p66-burst, .p66-badge, .p66-note) { animation-fill-mode: backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .plus65-art [class*="p66-"] { animation: none !important; }
+}
+/* resting (finished) state of the scenes */
+.plus65-art .p66-ad, .plus65-art .p66-burst { opacity: 0; }
+.plus65-art .p66-flap { transform: scaleY(0); transform-origin: 50% 0; }
+.plus65-art .p66-lift { transform: translateY(-10px) rotate(-16deg); transform-origin: 100% 100%; }
+.plus65-art .p66-lid { transform: rotate(-20deg); transform-origin: 0 100%; }
+.plus65-art .p66-wrench { transform: translateY(-6px); }
+.plus65-art .p66-page { opacity: 0; }
+
+/* v67 Coming soon slide: a readable list (especially on mobile) plus the launch-price note */
+.plus65-soonlist { list-style: none; margin: .1rem 0 .85rem; padding: 0; }
+.plus65-soonlist li {
+  position: relative;
+  margin: 0;
+  padding: .45rem 0 .45rem 1.4rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
+}
+.plus65-soonlist li::before {
+  content: "";
+  position: absolute; left: 0; top: .8rem;
+  width: .55rem; height: .55rem; border-radius: 50%;
+  background: #FFE07A;
+  box-shadow: 0 0 0 3px rgba(255, 224, 122, .18);
+}
+.plus65-pricenote { margin: .15rem 0 0; font-size: .95rem; line-height: 1.5; color: #D3E1FA; }
+.plus65-pricenote a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 720px) {
+  .plus65-track { min-height: 46rem; }
+  .plus65-soonlist li { font-size: 1.06rem; padding: .5rem 0 .5rem 1.45rem; }
+  .plus65-pricenote { font-size: 1rem; }
+}
+
+/* v69: price-only subhead under the Plus heading (the section background is dark navy) */
+.plus65 .center-head .plus65-price { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem 1rem; margin: .5rem auto 0; max-width: none; }
+.plus65-pp-mo { display: inline-flex; align-items: baseline; gap: .2rem; color: #fff; line-height: 1; }
+.plus65-pp-mo strong { font-size: clamp(3rem, 13vw, 4.4rem); font-weight: 900; letter-spacing: -.025em; text-shadow: 0 4px 22px rgba(85, 146, 253, .45); }
+.plus65-pp-mo small { font-size: 1.3rem; font-weight: 800; color: #BFD3FF; }
+.plus65-pp-yr { font-size: 1rem; font-weight: 700; color: #D3E1FA; }
+.plus65-pp-lock { padding: .32rem .9rem; border-radius: 999px; background: #fff; color: #002970; font-size: .82rem; font-weight: 800; letter-spacing: .02em; }
+@media (max-width: 520px) { .plus65-pp-yr, .plus65-pp-lock { flex: 0 0 auto; } }

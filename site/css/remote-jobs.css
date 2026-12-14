@@ -1,0 +1,62 @@
+/* /remote-jobs — uses seasonal role-card/grid styles, plus live-listing and filter bits. */
+.remote-page .role-card .live {
+  margin-top: .15rem;
+  padding: .7rem .75rem;
+  background: #F7F9FC;
+  border: 1px solid var(--line, #E4E2E0);
+  border-radius: 12px;
+  display: grid;
+  gap: .35rem;
+}
+.remote-page .live h4 {
+  margin: 0;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--blue-deep, #002970);
+}
+.remote-page .live .job-list { margin: .2rem 0 0; }
+.remote-page .live .job-list li { background: #fff; }
+.remote-page .live-count { margin: 0; font-size: .84rem; font-weight: 700; color: var(--ink, #2D2D2D); }
+.remote-page .fed-pill {
+  padding: .12rem .5rem;
+  border-radius: 999px;
+  background: #ECF2FF;
+  color: #002970;
+  font-size: .72rem;
+  font-weight: 800;
+}
+.remote-page .notice-fed {
+  margin: 0 0 1.2rem;
+  padding: .9rem 1rem;
+  background: #F3F2F1;
+  border-radius: 14px;
+  font-size: .92rem;
+  color: var(--muted, #595959);
+}
+.remote-page .notice-fed strong { color: var(--ink, #2D2D2D); }
+.remote-page #rj-count { margin: .2rem 0 1rem; font-size: .92rem; color: var(--muted, #595959); }
+.remote-page .all-live {
+  margin: 0 0 1.4rem;
+  padding: 1rem 1.05rem 1.05rem;
+}
+.remote-page .all-live h2 {
+  margin: 0 0 .45rem;
+  font-size: 1.25rem;
+}
+.remote-page .all-live .job-list { margin: .35rem 0 0; }
+.remote-page .all-live .job-list li { background: #fff; }
+.remote-page .all-live .role-link {
+  display: inline-block;
+  margin-top: .15rem;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+/* Author display:grid on .live was overriding the hidden attribute, so every
+   card showed “Checking USAJOBS…” before the feed arrived and never hid. */
+.remote-page .role-card .live[hidden],
+.remote-page .all-live[hidden],
+.remote-page [hidden] {
+  display: none !important;
+}

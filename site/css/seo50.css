@@ -1,0 +1,16 @@
+/* v50 SEO layer: answer-first box, FAQ, certification hubs */
+.answer-first{margin:1rem 0 1.2rem;padding:1rem 1.2rem;background:#ECF2FF;border-left:4px solid #004FCB;border-radius:10px;max-width:46rem;color:#1d1d1d;font-size:1.02rem;line-height:1.55}
+.answer-first p{margin:0}.answer-first .answer-src{display:block;margin-top:.45rem;font-size:.86rem;color:#4b4b4b}
+.answer-first a{color:#0037C4;text-decoration:underline}
+.faq-static{padding-top:1.5rem}.faq50-item{margin:0 0 1.1rem;max-width:52rem}.faq50-item h3{font-size:1.08rem;margin:0 0 .3rem}.faq50-item p{margin:0;line-height:1.55}
+.hubs-static .side-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;padding-left:1.1rem}
+.hub50-notes{max-width:52rem;line-height:1.55}.hub50-notes li{margin:.25rem 0}
+.hub50-card{margin:0 0 1.6rem;padding:1.2rem 1.3rem;border:1px solid #e3e3e3;border-radius:14px;background:#fff;max-width:56rem}
+.hub50-card h2{margin:0 0 .35rem;font-size:1.35rem}.hub50-card h2 a{color:#151515;text-decoration:none;border-bottom:2px solid #8FB4FF}
+.hub50-facts{margin:.2rem 0 .7rem;color:#444;font-size:.95rem}
+.hub50-certs{margin:.4rem 0 .8rem;padding-left:1.1rem}.hub50-certs li{margin:.3rem 0;line-height:1.45}.hub50-certs .iss{color:#555}
+.hub50-more a{font-weight:600}
+.hub50-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1rem;max-width:62rem}
+.hub50-grid a.card50{display:block;padding:1rem 1.1rem;border:1px solid #e3e3e3;border-radius:12px;background:#fff;color:#151515;text-decoration:none}
+.hub50-grid a.card50 strong{display:block;font-size:1.08rem;margin-bottom:.25rem;color:#0037C4}.hub50-grid a.card50 span{font-size:.92rem;color:#444}
+@media (max-width:640px){.answer-first{font-size:.98rem}.hub50-card{padding:1rem}}

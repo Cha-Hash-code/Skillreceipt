@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn® Profile Kit · SkillReceipt</title>
+  <meta name="description" content="LinkedIn profile kit: write a headline, About section and experience bullets for your profile, step by step.">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/builder.css?v=20261208v87">
+<!--SRB-PARAMS-->
+<script src="js/embed.js?v=20261208v87"></script>
+<!-- Google AdSense site code (ad units appear only where the page has a configured slot) -->
+<script>window.adsbygoogle=window.adsbygoogle||[];(function(){var np=1;try{var c=JSON.parse(localStorage.getItem("sr_consent")||"null");if(c&&c.ads==="personalized"&&navigator.globalPrivacyControl!==true)np=0}catch(e){}if(np)window.adsbygoogle.requestNonPersonalizedAds=1})();</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7073349333014815" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="/" target="_top" data-route="home"><img src="../assets/brand/logo.svg" alt="SkillReceipt" width="124" height="30" style="width:auto"></a>
+  <nav class="tabs" aria-label="Builder">
+    <a href="/resume-builder" target="_top" data-route="resume-builder"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Resume builder</a>
+    <a class="on" href="/linkedin-builder" target="_top" data-route="linkedin-builder"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>LinkedIn® profile kit</a>
+  </nav>
+  <span class="spacer"></span>
+  <span class="saved" id="savedFlag" style="visibility:hidden"><i></i>Saved in this browser</span>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Profile kit · copy, paste, get found</span>
+      <h1>A LinkedIn® profile that <em>recruiters find</em> and people remember.</h1>
+      <p class="lede">We turn your resume into a full profile kit: 6 headlines, a long-form About, experience written for LinkedIn, a skills pick list, Featured ideas, 3 banner designs, a custom URL, a recommendation request, and Open to Work settings. You paste it in yourself, because we never log in to your account.</p>
+      <div class="facts">
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Limits checked against LinkedIn Help (Nov 2026)</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Copy buttons on every section</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Banner PNGs at 1584×396</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Completeness score</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 230">
+        <circle cx="300" cy="115" r="105" fill="#ECF2FF"/>
+        <g class="float"><rect x="150" y="30" width="250" height="160" rx="14" fill="#fff" stroke="#2D2D2D" stroke-width="2.5"/>
+          <rect x="150" y="30" width="250" height="50" rx="14" fill="#004FCB"/><rect x="150" y="66" width="250" height="14" fill="#004FCB"/>
+          <path d="M150 74c60-30 120 10 250-30" stroke="#5592FD" stroke-width="3" fill="none" opacity=".7"/>
+          <circle cx="190" cy="86" r="24" fill="#8C9196" stroke="#fff" stroke-width="4"/>
+          <rect class="print-line" x="224" y="98" width="110" height="9" rx="4.5" fill="#2D2D2D"/>
+          <rect x="172" y="122" width="190" height="6" rx="3" fill="#D4D2D0"/><rect x="172" y="134" width="150" height="6" rx="3" fill="#D4D2D0"/>
+          <rect x="172" y="154" width="44" height="16" rx="8" fill="#ECF2FF"/><rect x="222" y="154" width="54" height="16" rx="8" fill="#ECF2FF"/><rect x="282" y="154" width="40" height="16" rx="8" fill="#ECF2FF"/></g>
+        <g class="float d2"><circle cx="94" cy="80" r="40" fill="#fff" stroke="#004FCB" stroke-width="3"/><path d="M78 80h32M94 64v32" stroke="#004FCB" stroke-width="4" stroke-linecap="round"/>
+          <text x="94" y="140" text-anchor="middle" font-family="Noto Sans" font-weight="700" font-size="13" fill="#606468">copy · paste</text></g>
+        <g class="float"><circle cx="410" cy="190" r="26" fill="#fff" stroke="#004FCB" stroke-width="5"/><text x="410" y="196" text-anchor="middle" font-family="Noto Sans" font-weight="800" font-size="15" fill="#2D2D2D">220</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="personas">
+    <p class="lbl">See a full sample profile <span style="font-weight:600;text-transform:none;letter-spacing:0">(fictional people) or use your own resume</span></p>
+    <div class="persona-row" id="personaRow"></div>
+  </div>
+</section>
+
+<div class="notice" id="sampleNotice" style="margin-top:14px"><div class="inner"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+  <div><b>Fictional example:</b> <span class="who"></span>. <span class="smp">Highlighted figures</span> are sample numbers. Your kit only uses facts from your own resume. <label style="margin-left:6px;white-space:nowrap"><input type="checkbox" id="toggleSample" checked> highlight sample numbers</label></div></div></div>
+
+<main class="kit">
+  <aside class="panel kit-side">
+    <div class="sec meter" style="padding:14px 16px">
+      <div class="ring" id="liRing"><div><span><b>0</b><small>drafted</small></span></div></div>
+      <div><h4>Profile completeness</h4><p id="kitReady" style="font-size:12.5px;color:var(--wolf-dark);margin:0"></p><div class="bar" style="height:6px;border-radius:9px;background:var(--wolf-tint);margin-top:8px;overflow:hidden"><i id="liveBar" style="display:block;height:100%;width:0;background:var(--ok);transition:width .5s"></i></div><p id="liveTxt" style="font-size:12px;font-weight:700;color:var(--ok);margin:4px 0 0"></p><p style="font-size:12px;color:var(--wolf-dark);margin:4px 0 0">Tick items below as they go live on your profile.</p></div>
+    </div>
+    <div class="sec"><h4>Checklist</h4><ul class="cl" id="clList"></ul></div>
+    <div class="sec"><h4>Tune your headlines</h4><p class="help" style="font-size:12.5px;color:var(--wolf-dark);margin:0">Everything updates live. Use only true facts.</p><div id="liInputs"></div></div>
+  </aside>
+  <section id="kitMain"></section>
+</main>
+
+<footer class="legal">Sources: LinkedIn Help (Create a good profile; Add skills; Open to Work; Photo specs; Cover image; Public profile URL; Featured; Request a recommendation; Updates to Creator Mode) and the LinkedIn Talent Blog (headline 220 characters; About 2,600 characters), checked Nov 22, 2026. SkillReceipt does not connect to, post to, or scrape LinkedIn. LinkedIn is the registered trademark of LinkedIn Corporation or its affiliates. The use of the LinkedIn trademark in connection with this product does not signify any affiliation with or endorsement by LinkedIn Corporation or its affiliates.</footer>
+
+<script src="js/personas-a.js?v=20261208v87"></script>
+<script src="js/personas-b.js?v=20261208v87"></script>
+<script src="js/personas-c.js?v=20261208v87"></script>
+<script src="js/personas-roleskills.js?v=20261208v87"></script>
+<script src="js/library.js?v=20261208v87"></script>
+<script src="js/core.js?v=20261208v87"></script>
+<script src="js/resume-render.js?v=20261208v87"></script>
+<script src="js/linkedin-app.js?v=20261208v87"></script>
+<script src="js/wizard.js?v=20261208v87"></script>
+<script src="js/linkedin-wizard.js?v=20261208v87"></script>
+<script defer src="/js/sr-track.js?v=20261210v91"></script>
+</body>
+</html>

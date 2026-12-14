@@ -1,0 +1,80 @@
+/* v79 homepage-only: animated hero shade, soft headline back-glow, compact Plus box on phones.
+   Loaded only by index.html. Motion uses transform/opacity only and stops for prefers-reduced-motion. */
+
+/* ---------- 1. Hero background: slow drifting / pulsing blue shade ---------- */
+.hero6 .hero6-bg .blob { will-change: transform, opacity; }
+.hero6 .hero6-bg .blob.b1 { animation: h79DriftA 18s ease-in-out infinite alternate; }
+.hero6 .hero6-bg .blob.b2 { animation: h79DriftB 15s ease-in-out infinite alternate; }
+.hero6 .hero6-bg .blob.b3 {
+  position: absolute; border-radius: 50%; filter: blur(60px);
+  width: 440px; height: 440px; left: 28%; top: -140px;
+  background: radial-gradient(circle at 50% 50%, rgba(120, 168, 255, .85), rgba(85, 146, 253, .45) 45%, transparent 70%);
+  opacity: .5;
+  animation: h79DriftC 20s ease-in-out infinite alternate;
+}
+@keyframes h79DriftA {
+  0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: .55; }
+  50%  { transform: translate3d(-110px, 70px, 0) scale(1.18); opacity: .72; }
+  100% { transform: translate3d(60px, 120px, 0) scale(.92);  opacity: .5; }
+}
+@keyframes h79DriftB {
+  0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: .6; }
+  50%  { transform: translate3d(120px, -60px, 0) scale(1.2); opacity: .82; }
+  100% { transform: translate3d(40px, -110px, 0) scale(.9);  opacity: .55; }
+}
+@keyframes h79DriftC {
+  0%   { transform: translate3d(0, 0, 0) scale(.95);         opacity: .35; }
+  50%  { transform: translate3d(-90px, 90px, 0) scale(1.15); opacity: .6; }
+  100% { transform: translate3d(110px, 40px, 0) scale(1);    opacity: .4; }
+}
+html.sr-paused .hero6 .hero6-bg .blob { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero6 .hero6-bg .blob, .hero6 .hero6-bg .blob.b1, .hero6 .hero6-bg .blob.b2, .hero6 .hero6-bg .blob.b3 { animation: none !important; }
+}
+
+/* ---------- 2. Soft back glow behind the hero headline (brand blue, not neon) ---------- */
+.hero6.hero-opt .hero6-copy h1 { position: relative; isolation: isolate; }
+.hero6.hero-opt .hero6-copy h1::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -5% -12% -6%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 62% at 45% 50%, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .7) 38%, rgba(255, 255, 255, .32) 62%, rgba(255, 255, 255, 0) 84%),
+    radial-gradient(ellipse 95% 90% at 50% 55%, rgba(0, 86, 224, .16) 0%, rgba(0, 86, 224, .08) 55%, rgba(0, 86, 224, 0) 80%);
+  filter: blur(18px);
+}
+
+/* ---------- 3 (v82). Plus box on phones: keep the ORIGINAL carousel (illustration, slide title + description, dots/arrows,
+   autoplay and clipart animations) and only make it compact so the box fits one phone screen. Desktop (>720px) untouched. ---------- */
+@media (max-width: 720px) {
+  .plus65 { padding: 1.5rem 0 1.6rem; }
+  .plus65 .center-head { margin-bottom: 1rem; }
+  .plus65 .center-head .plus65-price { margin-top: .35rem; }
+
+  /* slide card: less padding, illustration above the text as before */
+  .plus65-track { min-height: 0; }   /* plus65.css reserves 46rem on phones; let the tallest slide size the carousel */
+  .plus65-slide { padding: .5rem .7rem .6rem; gap: .25rem; border-radius: 18px; grid-template-rows: auto auto; align-content: center; }   /* shorter slides: illustration + text stay together as one group, centred in the card (no big gap between them) */
+  /* the illustration keeps its 480x340 artwork but is drawn ~180px tall (width follows the aspect ratio) */
+  .plus65-art { height: 180px; width: auto; max-width: 100%; }
+  .plus65-ill { min-height: 0; }
+
+  .plus65-copy h3 { margin: .1rem 0 .3rem; font-size: 1.2rem; }
+  .plus65-copy p { font-size: .95rem; line-height: 1.42; }
+
+  /* Coming soon slide: the tallest slide sets the carousel height, so tighten its list and note */
+  .plus65-slide-soon .plus65-soon { margin-bottom: .05rem; padding: .1rem .5rem; font-size: .62rem; }
+  .plus65-soonlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; margin: .1rem 0 .45rem; }
+  .plus65-soonlist li { padding: .16rem 0 .16rem 1rem; font-size: .86rem; line-height: 1.3; }
+  .plus65-soonlist li::before { top: .5rem; width: .42rem; height: .42rem; }
+  .plus65-copy .plus65-pricenote { font-size: .82rem; line-height: 1.4; margin: 0; }   /* beats .plus65-copy p (0,2,1) in plus65.css */
+
+  /* controls and button */
+  .plus65-nav { margin: .35rem 0 .45rem; gap: .5rem; }
+  /* 6 dots of 44px wrapped onto 2 rows between the arrows; narrower (still 44px tall) keeps one row */
+  .plus65-dots { flex-wrap: nowrap; }
+  .plus65-dot { width: 36px; }
+  .plus65-cta { gap: .45rem; }
+  .plus65-cite { font-size: .78rem; }
+}

@@ -1,0 +1,75 @@
+/* v64 homepage declutter (index.html only). Keeps the theme, illustrations, mesh and animations; adds navy/blue bands and
+   more breathing room. Colors come from the existing palette (--blue, --blue-dark, --blue-50, --blue-100, #001C52 navy). */
+
+/* ---- hero: just the headline + search; a quiet "Missing a job?" link under the search ---- */
+.hero6 .h64-missing { margin: .85rem 0 0; font-size: .95rem; }
+.hero6 .h64-missing-link { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hero6 .h64-missing-link:hover { color: var(--blue-dark); }
+
+/* ---- four paths: navy gradient band, white cards, rings like the closing CTA ---- */
+.h64-paths {
+  position: relative; overflow: hidden; color: #fff;
+  padding: 5.5rem 0 5.75rem;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(0, 79, 203, .55), transparent 46%),
+    radial-gradient(circle at 6% 96%, rgba(0, 79, 203, .35), transparent 52%),
+    linear-gradient(180deg, #0B2260 0%, #001C52 100%);
+}
+.h64-paths::before, .h64-paths::after { content: ""; position: absolute; border-radius: 50%; border: 36px solid rgba(255, 255, 255, .05); pointer-events: none; }
+.h64-paths::before { width: 440px; height: 440px; right: -150px; top: -190px; }
+.h64-paths::after { width: 280px; height: 280px; left: -100px; bottom: -150px; }
+.h64-paths > .wrap { position: relative; z-index: 1; }
+.h64-paths .center-head { margin-bottom: 3rem; }
+.h64-paths .kicker { color: var(--blue-100); }
+.h64-paths .kicker::before { background: var(--blue-100); }
+.h64-paths .center-head h2 { color: #fff; }
+.h64-paths .center-head .sub { color: #D3E1FA; }
+.h64-paths .path9-grid { gap: 1.4rem; }
+.h64-paths .path9-card { background: #fff; border-color: rgba(255, 255, 255, .55); box-shadow: 0 18px 40px -22px rgba(0, 10, 40, .65); }
+.h64-paths .path9-card:hover, .h64-paths .path9-card:focus-visible { box-shadow: 0 0 0 4px rgba(191, 211, 255, .45), 0 24px 46px -20px rgba(0, 10, 40, .75); }
+
+/* ---- how-it-works strip: light blue wash, more room (content and video unchanged) ---- */
+.hiw-strip { padding: 5rem 0; background: linear-gradient(180deg, #fff 0%, var(--blue-50) 100%); }
+
+/* ---- merged roadmap grid: pale blue field with soft drifting orbs ---- */
+.h64-roadmaps { position: relative; overflow: hidden; padding: 5.5rem 0 5.75rem; background: linear-gradient(180deg, var(--blue-50) 0%, #F7FAFF 48%, var(--blue-50) 100%); }
+.h64-roadmaps > .wrap { position: relative; z-index: 1; }
+.h64-mesh { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.h64-mesh i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+.h64-mesh .o1 { width: 420px; height: 420px; right: -120px; top: -100px; background: radial-gradient(circle, rgba(0, 79, 203, .45), transparent 70%); animation: h64-drift 16s ease-in-out infinite alternate; }
+.h64-mesh .o2 { width: 360px; height: 360px; left: -110px; bottom: -90px; background: radial-gradient(circle, rgba(0, 41, 112, .38), transparent 70%); animation: h64-drift 20s ease-in-out infinite alternate-reverse; }
+@keyframes h64-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-30px, 26px, 0); } }
+.h64-roadmaps .center-head { margin-bottom: 2rem; }
+.h64-roadmaps .pop-tabs { margin-bottom: 1.9rem; }
+.h64-roadmaps .pop-grid8 { gap: 1.35rem; }
+.h64-roadmaps .pop-card { box-shadow: 0 14px 34px -22px rgba(0, 41, 112, .55); }
+.h64-foot { display: flex; flex-direction: column; align-items: center; gap: .9rem; margin-top: 2.6rem; text-align: center; }
+.h64-foot .btn { min-width: 15rem; }
+.h64-foot .h64-renew { margin: 0; font-size: .95rem; color: var(--muted); }
+.h64-foot .h64-renew a { font-weight: 700; }
+.h64-foot .learn-note { margin: 0; font-size: .82rem; color: var(--muted); max-width: 40rem; }
+
+/* ---- closing CTA keeps its blue styling; give it a little more air ---- */
+.cta6-home { padding: 5.25rem 0; }
+
+@media (max-width: 720px) {
+  .h64-paths { padding: 3.75rem 0 4rem; }
+  .h64-paths .center-head { margin-bottom: 2rem; }
+  .h64-paths .path9-grid { gap: 1.1rem; }
+  .hiw-strip { padding: 3.5rem 0; }
+  .h64-roadmaps { padding: 3.75rem 0 4rem; }
+  .h64-roadmaps .pop-grid8 { gap: .8rem; }
+  .h64-foot { margin-top: 2rem; }
+  .h64-foot .btn { min-width: 0; width: 100%; max-width: 20rem; }
+  .cta6-home { padding: 3.75rem 0; }
+  .h64-mesh i { filter: blur(48px); }
+}
+@media (prefers-reduced-motion: reduce) { .h64-mesh i { animation: none !important; } }
+
+/* v70: the hero search dropdown (.ta-list) is taller than the hero, so it hangs over the sections below it.
+   The hero is its own stacking context (isolation: isolate) with no z-index, so the later sections painted over its lower items
+   (the dark ticker strip and the navy "Start where you are" section). Give the hero a z-index above the sections that follow it. */
+.hero6 { z-index: 20; }
+
+/* v70: the homepage path picker is four illustrated cards only. The intern photo row (.photo9-row) belongs to /paths and /referrals; keep it out of this section. */
+#paths-pick .photo9-row, #paths-pick figure.photo9, #paths-pick figure { display: none !important; }
