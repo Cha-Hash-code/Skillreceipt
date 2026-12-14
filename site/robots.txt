@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /handoff/
+Disallow: /tools/
+Disallow: /screenshots/
+
+# AI and search crawlers: explicitly welcome. A named group replaces the * group, so the same Disallow lines are repeated.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /handoff/
+Disallow: /tools/
+Disallow: /screenshots/
+
+Sitemap: https://skillreceipt.com/sitemap.xml
