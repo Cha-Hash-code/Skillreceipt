@@ -1,0 +1,1708 @@
+{
+ "g_data": {
+  "kind": "program",
+  "name": "Google Data Analytics Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-data-analytics",
+  "verified": "2026-11-22"
+ },
+ "g_adv_data": {
+  "kind": "program",
+  "name": "Google Advanced Data Analytics Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-advanced-data-analytics",
+  "verified": "2026-11-22"
+ },
+ "g_bi": {
+  "kind": "program",
+  "name": "Google Business Intelligence Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-business-intelligence",
+  "verified": "2026-11-22"
+ },
+ "g_it": {
+  "kind": "program",
+  "name": "Google IT Support Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-it-support",
+  "verified": "2026-11-22"
+ },
+ "g_itauto": {
+  "kind": "program",
+  "name": "Google IT Automation with Python Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-it-automation",
+  "verified": "2026-11-22"
+ },
+ "g_cyber": {
+  "kind": "program",
+  "name": "Google Cybersecurity Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-cybersecurity",
+  "verified": "2026-11-22"
+ },
+ "g_pm": {
+  "kind": "program",
+  "name": "Google Project Management Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-project-management",
+  "verified": "2026-11-22"
+ },
+ "g_ux": {
+  "kind": "program",
+  "name": "Google UX Design Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-ux-design",
+  "verified": "2026-11-22"
+ },
+ "g_dm": {
+  "kind": "program",
+  "name": "Google Digital Marketing & E-commerce Professional Certificate",
+  "provider": "Google (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/google-digital-marketing-ecommerce",
+  "verified": "2026-11-22"
+ },
+ "ibm_ds": {
+  "kind": "program",
+  "name": "IBM Data Science Professional Certificate",
+  "provider": "IBM (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/ibm-data-science",
+  "verified": "2026-11-22"
+ },
+ "ibm_da": {
+  "kind": "program",
+  "name": "IBM Data Analyst Professional Certificate",
+  "provider": "IBM (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/ibm-data-analyst",
+  "verified": "2026-11-22"
+ },
+ "ibm_cyber": {
+  "kind": "program",
+  "name": "IBM Cybersecurity Analyst Professional Certificate",
+  "provider": "IBM (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/ibm-cybersecurity-analyst",
+  "verified": "2026-11-22"
+ },
+ "ibm_fs": {
+  "kind": "program",
+  "name": "IBM Full Stack Software Developer Professional Certificate",
+  "provider": "IBM (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/ibm-full-stack-cloud-developer",
+  "verified": "2026-11-22"
+ },
+ "ibm_pm": {
+  "kind": "program",
+  "name": "IBM Project Manager Professional Certificate",
+  "provider": "IBM (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/ibm-project-manager",
+  "verified": "2026-11-22"
+ },
+ "ms_pbi": {
+  "kind": "program",
+  "name": "Microsoft Power BI Data Analyst Professional Certificate",
+  "provider": "Microsoft (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/microsoft-power-bi-data-analyst",
+  "verified": "2026-11-22"
+ },
+ "ms_itsupport": {
+  "kind": "program",
+  "name": "Microsoft IT Support Specialist Professional Certificate",
+  "provider": "Microsoft (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/microsoft-it-support-specialist",
+  "verified": "2026-11-22"
+ },
+ "meta_fe": {
+  "kind": "program",
+  "name": "Meta Front-End Developer Professional Certificate",
+  "provider": "Meta (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/meta-front-end-developer",
+  "verified": "2026-11-22"
+ },
+ "meta_be": {
+  "kind": "program",
+  "name": "Meta Back-End Developer Professional Certificate",
+  "provider": "Meta (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/meta-back-end-developer",
+  "verified": "2026-11-22"
+ },
+ "meta_da": {
+  "kind": "program",
+  "name": "Meta Data Analyst Professional Certificate",
+  "provider": "Meta (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/meta-data-analyst",
+  "verified": "2026-11-22"
+ },
+ "aws_arch": {
+  "kind": "program",
+  "name": "AWS Cloud Solutions Architect Professional Certificate",
+  "provider": "Amazon Web Services (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/aws-cloud-solutions-architect",
+  "verified": "2026-11-22"
+ },
+ "intuit_bk": {
+  "kind": "program",
+  "name": "Intuit Academy Bookkeeping Professional Certificate",
+  "provider": "Intuit (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/professional-certificates/intuit-bookkeeping",
+  "verified": "2026-11-22"
+ },
+ "ml_spec": {
+  "kind": "program",
+  "name": "Machine Learning Specialization",
+  "provider": "Stanford Online & DeepLearning.AI (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/specializations/machine-learning-introduction",
+  "verified": "2026-11-22"
+ },
+ "dl_spec": {
+  "kind": "program",
+  "name": "Deep Learning Specialization",
+  "provider": "DeepLearning.AI (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/specializations/deep-learning",
+  "verified": "2026-11-22"
+ },
+ "excel": {
+  "kind": "program",
+  "name": "Excel Skills for Business Specialization",
+  "provider": "Macquarie University (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/specializations/excel",
+  "verified": "2026-11-22"
+ },
+ "gis": {
+  "kind": "program",
+  "name": "Geographic Information Systems (GIS) Specialization",
+  "provider": "University of California, Davis (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/specializations/gis",
+  "verified": "2026-11-22"
+ },
+ "med_term": {
+  "kind": "program",
+  "name": "Medical Terminology I",
+  "provider": "Rice University (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/learn/medical-terminology-1",
+  "verified": "2026-11-22"
+ },
+ "pm_uci": {
+  "kind": "program",
+  "name": "Project Management Principles and Practices Specialization",
+  "provider": "University of California, Irvine (on Coursera)",
+  "partner": "coursera",
+  "url": "{{AFF:coursera}}/specializations/project-management",
+  "verified": "2026-11-22"
+ },
+ "comptia_aplus": {
+  "kind": "exam_prep",
+  "name": "CompTIA A+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA A+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/a/"
+  }
+ },
+ "comptia_netplus": {
+  "kind": "exam_prep",
+  "name": "CompTIA Network+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA Network+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/network/"
+  }
+ },
+ "comptia_secplus": {
+  "kind": "exam_prep",
+  "name": "CompTIA Security+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "CompTIA Security+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/security/"
+  }
+ },
+ "comptia_cysa": {
+  "kind": "exam_prep",
+  "name": "CompTIA CySA+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA CySA+",
+  "official": "https://www.comptia.org/"
+ },
+ "comptia_pentest": {
+  "kind": "exam_prep",
+  "name": "CompTIA PenTest+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA PenTest+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/pentest/"
+  }
+ },
+ "comptia_linux": {
+  "kind": "exam_prep",
+  "name": "CompTIA Linux+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA Linux+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/linux/"
+  }
+ },
+ "comptia_data": {
+  "kind": "exam_prep",
+  "name": "CompTIA Data+ exam prep",
+  "provider": "CompTIA",
+  "partners": [
+   "comptia",
+   "udemy"
+  ],
+  "query": "CompTIA Data+",
+  "official": "https://www.comptia.org/",
+  "paths": {
+   "comptia": "/en-us/certifications/data/"
+  }
+ },
+ "ccna": {
+  "kind": "exam_prep",
+  "name": "Cisco CCNA exam prep",
+  "provider": "Cisco",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "CCNA",
+  "official": null
+ },
+ "aws_ccp": {
+  "kind": "exam_prep",
+  "name": "AWS Certified Cloud Practitioner exam prep",
+  "provider": "Amazon Web Services",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "AWS Certified Cloud Practitioner",
+  "official": "https://aws.amazon.com/certification/"
+ },
+ "az900": {
+  "kind": "exam_prep",
+  "name": "Microsoft Azure Fundamentals (AZ-900) exam prep",
+  "provider": "Microsoft",
+  "partners": [
+   "udemy"
+  ],
+  "query": "AZ-900",
+  "official": null
+ },
+ "cissp": {
+  "kind": "exam_prep",
+  "name": "ISC2 CISSP exam prep",
+  "provider": "ISC2",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "CISSP",
+  "official": "https://www.isc2.org/"
+ },
+ "istqb": {
+  "kind": "exam_prep",
+  "name": "ISTQB Certified Tester Foundation Level prep",
+  "provider": "ISTQB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ISTQB Foundation Level",
+  "official": null
+ },
+ "pmp": {
+  "kind": "exam_prep",
+  "name": "PMP exam prep (35 contact hours)",
+  "provider": "Project Management Institute",
+  "partners": [
+   "simplilearn",
+   "udemy"
+  ],
+  "query": "PMP exam prep",
+  "official": "https://www.pmi.org/"
+ },
+ "capm": {
+  "kind": "exam_prep",
+  "name": "CAPM exam prep",
+  "provider": "Project Management Institute",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "CAPM",
+  "official": "https://www.pmi.org/"
+ },
+ "six_sigma": {
+  "kind": "exam_prep",
+  "name": "Six Sigma Green Belt (ASQ CSSGB) prep",
+  "provider": "ASQ",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "Six Sigma Green Belt",
+  "official": "https://asq.org/"
+ },
+ "cscp": {
+  "kind": "exam_prep",
+  "name": "ASCM CSCP exam prep",
+  "provider": "ASCM",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASCM CSCP",
+  "official": "https://www.ascm.org/"
+ },
+ "shrm": {
+  "kind": "exam_prep",
+  "name": "SHRM-CP exam prep",
+  "provider": "SHRM",
+  "partners": [
+   "udemy"
+  ],
+  "query": "SHRM-CP",
+  "official": "https://www.shrm.org/"
+ },
+ "aphr": {
+  "kind": "exam_prep",
+  "name": "HRCI aPHR exam prep",
+  "provider": "HRCI",
+  "partners": [
+   "udemy"
+  ],
+  "query": "aPHR",
+  "official": null
+ },
+ "cpa": {
+  "kind": "exam_prep",
+  "name": "CPA exam review",
+  "provider": "AICPA & CIMA / NASBA (exam administrators)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CPA exam review",
+  "official": null
+ },
+ "ea": {
+  "kind": "exam_prep",
+  "name": "IRS Enrolled Agent (SEE) exam prep",
+  "provider": "Internal Revenue Service",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Enrolled Agent exam",
+  "official": "https://www.irs.gov/tax-professionals/enrolled-agents"
+ },
+ "afsp": {
+  "kind": "category",
+  "name": "Tax-preparer continuing education (IRS Annual Filing Season Program)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "tax preparation course",
+  "official": "https://www.irs.gov/tax-professionals/annual-filing-season-program"
+ },
+ "cfa": {
+  "kind": "exam_prep",
+  "name": "CFA Program Level I exam prep",
+  "provider": "CFA Institute",
+  "partners": [
+   "udemy",
+   "simplilearn"
+  ],
+  "query": "CFA Level 1",
+  "official": "https://www.cfainstitute.org/"
+ },
+ "sie_s7": {
+  "kind": "exam_prep",
+  "name": "FINRA SIE and Series 7 exam prep",
+  "provider": "FINRA",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "SIE exam",
+  "official": "https://www.finra.org/"
+ },
+ "nmls": {
+  "kind": "category",
+  "name": "NMLS SAFE Act mortgage loan originator pre-licensing course",
+  "partners": [
+   "kaplan"
+  ],
+  "query": "NMLS pre-licensing",
+  "official": "https://mortgage.nationwidelicensingsystem.org/"
+ },
+ "fpc": {
+  "kind": "exam_prep",
+  "name": "APA Fundamental Payroll Certification (FPC) prep",
+  "provider": "American Payroll Association (PayrollOrg)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Fundamental Payroll Certification",
+  "official": null
+ },
+ "mos": {
+  "kind": "exam_prep",
+  "name": "Microsoft Office Specialist (MOS) exam prep",
+  "provider": "Microsoft",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Microsoft Office Specialist",
+  "official": null
+ },
+ "soa": {
+  "kind": "exam_prep",
+  "name": "SOA actuarial exam prep (Exam P / FM)",
+  "provider": "Society of Actuaries",
+  "partners": [
+   "udemy"
+  ],
+  "query": "SOA Exam P",
+  "official": null
+ },
+ "fe": {
+  "kind": "exam_prep",
+  "name": "NCEES FE exam prep",
+  "provider": "NCEES",
+  "partners": [
+   "udemy"
+  ],
+  "query": "FE exam",
+  "official": "https://ncees.org/"
+ },
+ "pe": {
+  "kind": "exam_prep",
+  "name": "NCEES PE exam prep",
+  "provider": "NCEES",
+  "partners": [
+   "udemy"
+  ],
+  "query": "PE exam",
+  "official": "https://ncees.org/"
+ },
+ "fs": {
+  "kind": "exam_prep",
+  "name": "NCEES Fundamentals of Surveying (FS) exam prep",
+  "provider": "NCEES",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Fundamentals of Surveying exam",
+  "official": "https://ncees.org/"
+ },
+ "are": {
+  "kind": "exam_prep",
+  "name": "NCARB ARE exam prep",
+  "provider": "NCARB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ARE exam",
+  "official": "https://www.ncarb.org/"
+ },
+ "lare": {
+  "kind": "exam_prep",
+  "name": "CLARB L.A.R.E. exam prep",
+  "provider": "CLARB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "LARE exam",
+  "official": null
+ },
+ "autocad": {
+  "kind": "exam_prep",
+  "name": "Autodesk Certified Professional: AutoCAD prep",
+  "provider": "Autodesk",
+  "partners": [
+   "udemy",
+   "coursera"
+  ],
+  "query": "AutoCAD certification",
+  "official": null
+ },
+ "revit": {
+  "kind": "exam_prep",
+  "name": "Autodesk Certified Professional: Revit prep",
+  "provider": "Autodesk",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Revit certification",
+  "official": null
+ },
+ "nicet": {
+  "kind": "exam_prep",
+  "name": "NICET certification exam prep",
+  "provider": "NICET",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NICET",
+  "official": null
+ },
+ "icc": {
+  "kind": "exam_prep",
+  "name": "ICC building inspector certification exam prep",
+  "provider": "International Code Council",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ICC certification exam",
+  "official": "https://www.iccsafe.org/"
+ },
+ "adobe": {
+  "kind": "exam_prep",
+  "name": "Adobe Certified Professional exam prep",
+  "provider": "Adobe",
+  "partners": [
+   "udemy",
+   "coursera"
+  ],
+  "query": "Adobe Certified Professional",
+  "official": null
+ },
+ "ncidq": {
+  "kind": "exam_prep",
+  "name": "NCIDQ exam prep",
+  "provider": "CIDQ",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NCIDQ",
+  "official": null
+ },
+ "aicp": {
+  "kind": "exam_prep",
+  "name": "APA AICP exam prep",
+  "provider": "American Planning Association",
+  "partners": [
+   "udemy"
+  ],
+  "query": "AICP exam",
+  "official": null
+ },
+ "asbog": {
+  "kind": "exam_prep",
+  "name": "ASBOG Fundamentals of Geology exam prep",
+  "provider": "ASBOG",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASBOG FG exam",
+  "official": null
+ },
+ "eppp": {
+  "kind": "exam_prep",
+  "name": "EPPP exam prep (psychology licensure)",
+  "provider": "ASPPB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "EPPP",
+  "official": null
+ },
+ "hazwoper": {
+  "kind": "category",
+  "name": "OSHA HAZWOPER 40-hour training",
+  "partners": [
+   "udemy"
+  ],
+  "query": "HAZWOPER 40 hour",
+  "official": "https://www.osha.gov/hazardous-waste"
+ },
+ "aswb": {
+  "kind": "exam_prep",
+  "name": "ASWB social work licensing exam prep",
+  "provider": "ASWB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASWB exam",
+  "official": "https://www.aswb.org/"
+ },
+ "nce": {
+  "kind": "exam_prep",
+  "name": "NBCC National Counselor Examination (NCE) prep",
+  "provider": "NBCC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NCE exam",
+  "official": "https://www.nbcc.org/"
+ },
+ "crc": {
+  "kind": "exam_prep",
+  "name": "CRC exam prep (rehabilitation counseling)",
+  "provider": "CRCC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CRC exam",
+  "official": null
+ },
+ "ches": {
+  "kind": "exam_prep",
+  "name": "CHES exam prep",
+  "provider": "NCHEC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CHES exam",
+  "official": null
+ },
+ "chw": {
+  "kind": "category",
+  "name": "Community health worker certificate (state-approved program)",
+  "partners": [
+   "edx",
+   "udemy"
+  ],
+  "query": "community health worker",
+  "official": null
+ },
+ "bar": {
+  "kind": "category",
+  "name": "Bar exam review course",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "bar exam review",
+  "official": null
+ },
+ "lsat": {
+  "kind": "exam_prep",
+  "name": "LSAT prep",
+  "provider": "LSAC",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "LSAT prep",
+  "official": "https://www.lsac.org/"
+ },
+ "paralegal": {
+  "kind": "category",
+  "name": "Paralegal certificate program (check for ABA approval)",
+  "partners": [
+   "edx",
+   "udemy"
+  ],
+  "query": "paralegal certificate",
+  "official": null
+ },
+ "praxis": {
+  "kind": "exam_prep",
+  "name": "Praxis exam prep (teacher licensure)",
+  "provider": "ETS",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "Praxis exam prep",
+  "official": "https://www.ets.org/praxis.html"
+ },
+ "parapro": {
+  "kind": "exam_prep",
+  "name": "ParaPro Assessment prep",
+  "provider": "ETS",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ParaPro Assessment",
+  "official": "https://www.ets.org/parapro.html"
+ },
+ "cda": {
+  "kind": "exam_prep",
+  "name": "CDA Credential coursework (120 hours)",
+  "provider": "Council for Professional Recognition",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CDA credential",
+  "official": "https://www.cdacouncil.org/"
+ },
+ "tesol": {
+  "kind": "category",
+  "name": "TEFL/TESOL certificate course",
+  "partners": [
+   "udemy",
+   "coursera"
+  ],
+  "query": "TESOL certificate",
+  "official": null
+ },
+ "interp": {
+  "kind": "exam_prep",
+  "name": "Medical interpreter certification prep (CCHI / NBCMI)",
+  "provider": "CCHI / NBCMI",
+  "partners": [
+   "udemy"
+  ],
+  "query": "medical interpreter certification",
+  "official": null
+ },
+ "nclex_rn": {
+  "kind": "exam_prep",
+  "name": "NCLEX-RN review",
+  "provider": "NCSBN",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "NCLEX-RN review",
+  "official": "https://www.ncsbn.org/exams.page"
+ },
+ "nclex_pn": {
+  "kind": "exam_prep",
+  "name": "NCLEX-PN review",
+  "provider": "NCSBN",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "NCLEX-PN review",
+  "official": "https://www.ncsbn.org/exams.page"
+ },
+ "nursing_ce": {
+  "kind": "category",
+  "name": "Nursing continuing education (state-approved CE)",
+  "partners": [
+   "nursing_ce"
+  ],
+  "query": "nursing CE",
+  "official": null
+ },
+ "np_board": {
+  "kind": "exam_prep",
+  "name": "Nurse practitioner board certification review (AANPCB / ANCC)",
+  "provider": "AANPCB / ANCC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "nurse practitioner board review",
+  "official": null
+ },
+ "bls": {
+  "kind": "exam_prep",
+  "name": "BLS Provider (CPR) course",
+  "provider": "American Heart Association / American Red Cross",
+  "partners": [
+   "red_cross"
+  ],
+  "query": "BLS CPR certification",
+  "official": "https://cpr.heart.org/"
+ },
+ "cna": {
+  "kind": "category",
+  "name": "Certified nursing assistant (CNA) training and state exam prep",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CNA exam prep",
+  "official": null
+ },
+ "hha": {
+  "kind": "category",
+  "name": "Home health aide training (state-approved program)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "home health aide training",
+  "official": null
+ },
+ "emt": {
+  "kind": "exam_prep",
+  "name": "EMT course and NREMT exam prep",
+  "provider": "NREMT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NREMT EMT exam",
+  "official": "https://www.nremt.org/"
+ },
+ "paramedic": {
+  "kind": "exam_prep",
+  "name": "Paramedic NREMT exam prep",
+  "provider": "NREMT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NREMT paramedic",
+  "official": "https://www.nremt.org/"
+ },
+ "ptcb": {
+  "kind": "exam_prep",
+  "name": "PTCB CPhT exam prep",
+  "provider": "PTCB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "PTCB exam",
+  "official": "https://www.ptcb.org/"
+ },
+ "ccma": {
+  "kind": "exam_prep",
+  "name": "NHA CCMA exam prep",
+  "provider": "NHA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CCMA exam",
+  "official": "https://www.nhanow.com/"
+ },
+ "phleb": {
+  "kind": "exam_prep",
+  "name": "NHA Certified Phlebotomy Technician (CPT) exam prep",
+  "provider": "NHA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "phlebotomy certification",
+  "official": "https://www.nhanow.com/"
+ },
+ "cmaa": {
+  "kind": "exam_prep",
+  "name": "NHA CMAA exam prep",
+  "provider": "NHA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CMAA exam",
+  "official": "https://www.nhanow.com/"
+ },
+ "cpc": {
+  "kind": "exam_prep",
+  "name": "AAPC CPC medical coding exam prep",
+  "provider": "AAPC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CPC medical coding",
+  "official": "https://www.aapc.com/"
+ },
+ "rhit": {
+  "kind": "exam_prep",
+  "name": "AHIMA RHIT exam prep",
+  "provider": "AHIMA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "RHIT exam",
+  "official": null
+ },
+ "naplex": {
+  "kind": "exam_prep",
+  "name": "NAPLEX review",
+  "provider": "NABP",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NAPLEX",
+  "official": null
+ },
+ "pance": {
+  "kind": "exam_prep",
+  "name": "PANCE review",
+  "provider": "NCCPA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "PANCE review",
+  "official": null
+ },
+ "usmle": {
+  "kind": "exam_prep",
+  "name": "USMLE review",
+  "provider": "USMLE (FSMB / NBME)",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "USMLE review",
+  "official": null
+ },
+ "inbde": {
+  "kind": "exam_prep",
+  "name": "INBDE review",
+  "provider": "JCNDE",
+  "partners": [
+   "udemy"
+  ],
+  "query": "INBDE",
+  "official": null
+ },
+ "npte": {
+  "kind": "exam_prep",
+  "name": "NPTE review",
+  "provider": "FSBPT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NPTE review",
+  "official": null
+ },
+ "npte_pta": {
+  "kind": "exam_prep",
+  "name": "NPTE-PTA review",
+  "provider": "FSBPT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NPTE PTA",
+  "official": null
+ },
+ "nbcot": {
+  "kind": "exam_prep",
+  "name": "NBCOT exam review",
+  "provider": "NBCOT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NBCOT exam",
+  "official": null
+ },
+ "nbrc": {
+  "kind": "exam_prep",
+  "name": "NBRC TMC exam review",
+  "provider": "NBRC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NBRC TMC exam",
+  "official": null
+ },
+ "praxis_slp": {
+  "kind": "exam_prep",
+  "name": "Praxis Speech-Language Pathology exam prep",
+  "provider": "ETS",
+  "partners": [
+   "udemy"
+  ],
+  "query": "Praxis SLP",
+  "official": null
+ },
+ "nbce": {
+  "kind": "exam_prep",
+  "name": "NBCE chiropractic board exam review",
+  "provider": "NBCE",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NBCE exam",
+  "official": null
+ },
+ "nbeo": {
+  "kind": "exam_prep",
+  "name": "NBEO optometry board exam review",
+  "provider": "NBEO",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NBEO exam",
+  "official": null
+ },
+ "navle": {
+  "kind": "exam_prep",
+  "name": "NAVLE review",
+  "provider": "ICVA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NAVLE",
+  "official": null
+ },
+ "cdr": {
+  "kind": "exam_prep",
+  "name": "CDR registered dietitian exam review",
+  "provider": "CDR",
+  "partners": [
+   "udemy"
+  ],
+  "query": "registered dietitian exam",
+  "official": null
+ },
+ "arrt": {
+  "kind": "exam_prep",
+  "name": "ARRT certification exam review",
+  "provider": "ARRT",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ARRT registry review",
+  "official": "https://www.arrt.org/"
+ },
+ "ardms": {
+  "kind": "exam_prep",
+  "name": "ARDMS SPI exam review",
+  "provider": "ARDMS",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ARDMS SPI",
+  "official": null
+ },
+ "cci": {
+  "kind": "exam_prep",
+  "name": "CCI credential exam review (cardiovascular)",
+  "provider": "Cardiovascular Credentialing International",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CCI RCIS exam",
+  "official": null
+ },
+ "nmtcb": {
+  "kind": "exam_prep",
+  "name": "NMTCB exam review",
+  "provider": "NMTCB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NMTCB exam",
+  "official": null
+ },
+ "cst": {
+  "kind": "exam_prep",
+  "name": "NBSTSA CST exam review",
+  "provider": "NBSTSA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CST exam surgical technologist",
+  "official": null
+ },
+ "ascp": {
+  "kind": "exam_prep",
+  "name": "ASCP BOC exam review (medical laboratory)",
+  "provider": "ASCP Board of Certification",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASCP MLS exam",
+  "official": null
+ },
+ "vtne": {
+  "kind": "exam_prep",
+  "name": "VTNE review",
+  "provider": "AAVSB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "VTNE",
+  "official": null
+ },
+ "ava": {
+  "kind": "category",
+  "name": "Approved Veterinary Assistant (NAVTA AVA) program",
+  "partners": [
+   "udemy"
+  ],
+  "query": "veterinary assistant course",
+  "official": null
+ },
+ "abo": {
+  "kind": "exam_prep",
+  "name": "ABO optician certification exam prep",
+  "provider": "American Board of Opticianry",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ABO exam optician",
+  "official": null
+ },
+ "danb": {
+  "kind": "exam_prep",
+  "name": "DANB CDA exam prep (dental assisting)",
+  "provider": "DANB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "DANB CDA exam",
+  "official": null
+ },
+ "nbdhe": {
+  "kind": "exam_prep",
+  "name": "NBDHE review",
+  "provider": "JCNDE",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NBDHE",
+  "official": null
+ },
+ "crcst": {
+  "kind": "exam_prep",
+  "name": "HSPA CRCST exam prep",
+  "provider": "HSPA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CRCST exam",
+  "official": null
+ },
+ "boc_at": {
+  "kind": "exam_prep",
+  "name": "BOC athletic trainer exam review",
+  "provider": "Board of Certification for the Athletic Trainer",
+  "partners": [
+   "udemy"
+  ],
+  "query": "BOC athletic trainer exam",
+  "official": null
+ },
+ "nctrc": {
+  "kind": "exam_prep",
+  "name": "NCTRC CTRS exam prep",
+  "provider": "NCTRC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CTRS exam",
+  "official": null
+ },
+ "abgc": {
+  "kind": "exam_prep",
+  "name": "ABGC certification exam review",
+  "provider": "ABGC",
+  "partners": [
+   "udemy"
+  ],
+  "query": "genetic counseling board exam",
+  "official": null
+ },
+ "mblex": {
+  "kind": "exam_prep",
+  "name": "MBLEx exam prep",
+  "provider": "FSMTB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "MBLEx",
+  "official": "https://www.fsmtb.org/"
+ },
+ "cbet": {
+  "kind": "exam_prep",
+  "name": "AAMI CBET exam prep",
+  "provider": "AAMI",
+  "partners": [
+   "udemy"
+  ],
+  "query": "CBET exam",
+  "official": null
+ },
+ "osha10_con": {
+  "kind": "category",
+  "name": "OSHA Outreach 10-hour Construction course",
+  "partners": [
+   "osha_outreach",
+   "udemy"
+  ],
+  "query": "OSHA 10 construction",
+  "official": "https://www.osha.gov/training/outreach"
+ },
+ "osha30_con": {
+  "kind": "category",
+  "name": "OSHA Outreach 30-hour Construction course",
+  "partners": [
+   "osha_outreach"
+  ],
+  "query": "OSHA 30 construction",
+  "official": "https://www.osha.gov/training/outreach"
+ },
+ "osha10_gi": {
+  "kind": "category",
+  "name": "OSHA Outreach 10-hour General Industry course",
+  "partners": [
+   "osha_outreach",
+   "udemy"
+  ],
+  "query": "OSHA 10 general industry",
+  "official": "https://www.osha.gov/training/outreach"
+ },
+ "osha30_gi": {
+  "kind": "category",
+  "name": "OSHA Outreach 30-hour General Industry course",
+  "partners": [
+   "osha_outreach"
+  ],
+  "query": "OSHA 30 general industry",
+  "official": "https://www.osha.gov/training/outreach"
+ },
+ "msha": {
+  "kind": "category",
+  "name": "MSHA Part 46/48 miner safety training",
+  "partners": [
+   "udemy"
+  ],
+  "query": "MSHA training",
+  "official": "https://www.msha.gov/"
+ },
+ "elec_exam": {
+  "kind": "category",
+  "name": "Electrician licensing exam prep (NEC-based, state-specific)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "electrician exam prep NEC",
+  "official": null
+ },
+ "plumb_exam": {
+  "kind": "category",
+  "name": "Plumbing licensing exam prep (state-specific)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "plumbing license exam",
+  "official": null
+ },
+ "nabcep": {
+  "kind": "exam_prep",
+  "name": "NABCEP PV Associate exam prep",
+  "provider": "NABCEP",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NABCEP PV Associate",
+  "official": "https://www.nabcep.org/"
+ },
+ "epa608": {
+  "kind": "exam_prep",
+  "name": "EPA Section 608 technician certification prep",
+  "provider": "U.S. EPA (approved certifying organizations)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "EPA 608 certification",
+  "official": "https://www.epa.gov/section608"
+ },
+ "ase": {
+  "kind": "exam_prep",
+  "name": "ASE certification test prep",
+  "provider": "ASE",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASE certification",
+  "official": "https://www.ase.com/"
+ },
+ "aandp": {
+  "kind": "exam_prep",
+  "name": "FAA Airframe & Powerplant (A&P) exam prep",
+  "provider": "Federal Aviation Administration",
+  "partners": [
+   "udemy"
+  ],
+  "query": "A&P mechanic exam",
+  "official": "https://www.faa.gov/mechanics"
+ },
+ "gwo": {
+  "kind": "category",
+  "name": "GWO Basic Safety Training (wind)",
+  "partners": [
+   "gwo_provider"
+  ],
+  "query": "GWO Basic Safety Training",
+  "official": null
+ },
+ "foa": {
+  "kind": "exam_prep",
+  "name": "FOA CFOT fiber optic technician prep",
+  "provider": "The Fiber Optic Association",
+  "partners": [
+   "udemy"
+  ],
+  "query": "fiber optic technician certification",
+  "official": null
+ },
+ "weld": {
+  "kind": "exam_prep",
+  "name": "AWS Certified Welder test prep",
+  "provider": "American Welding Society",
+  "partners": [
+   "udemy"
+  ],
+  "query": "AWS welding certification",
+  "official": "https://www.aws.org/"
+ },
+ "nims": {
+  "kind": "exam_prep",
+  "name": "NIMS machining credential prep",
+  "provider": "NIMS",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NIMS machining",
+  "official": null
+ },
+ "cqi": {
+  "kind": "exam_prep",
+  "name": "ASQ Certified Quality Inspector (CQI) prep",
+  "provider": "ASQ",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ASQ CQI",
+  "official": "https://asq.org/"
+ },
+ "haccp": {
+  "kind": "category",
+  "name": "HACCP certification course",
+  "partners": [
+   "udemy"
+  ],
+  "query": "HACCP certification",
+  "official": null
+ },
+ "water_op": {
+  "kind": "category",
+  "name": "Water / wastewater operator certification exam prep (state)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "water treatment operator exam",
+  "official": null
+ },
+ "boiler": {
+  "kind": "category",
+  "name": "Boiler operator / stationary engineer license prep (state)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "boiler operator license",
+  "official": null
+ },
+ "nccco": {
+  "kind": "exam_prep",
+  "name": "NCCCO certification prep (crane / rigging)",
+  "provider": "NCCCO",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NCCCO crane certification",
+  "official": null
+ },
+ "forklift": {
+  "kind": "category",
+  "name": "Powered industrial truck (forklift) operator training",
+  "partners": [
+   "udemy"
+  ],
+  "query": "forklift certification",
+  "official": "https://www.osha.gov/powered-industrial-trucks"
+ },
+ "cdl_a": {
+  "kind": "category",
+  "name": "CDL Class A training (FMCSA ELDT-registered provider)",
+  "partners": [
+   "cdl_school"
+  ],
+  "query": "CDL Class A",
+  "official": "https://tpr.fmcsa.dot.gov/"
+ },
+ "cdl_b": {
+  "kind": "category",
+  "name": "CDL Class B training (FMCSA ELDT-registered provider)",
+  "partners": [
+   "cdl_school"
+  ],
+  "query": "CDL Class B",
+  "official": "https://tpr.fmcsa.dot.gov/"
+ },
+ "cdl_bp": {
+  "kind": "category",
+  "name": "CDL Class B with passenger endorsement training (ELDT-registered provider)",
+  "partners": [
+   "cdl_school"
+  ],
+  "query": "CDL passenger endorsement",
+  "official": "https://tpr.fmcsa.dot.gov/"
+ },
+ "faa_ground": {
+  "kind": "category",
+  "name": "FAA pilot ground school and knowledge-test prep",
+  "partners": [
+   "udemy"
+  ],
+  "query": "FAA ground school",
+  "official": "https://www.faa.gov/pilots"
+ },
+ "uscg": {
+  "kind": "category",
+  "name": "USCG Merchant Mariner Credential course (e.g., OUPV / STCW Basic Training)",
+  "partners": [
+   "udemy"
+  ],
+  "query": "USCG captain license course",
+  "official": "https://www.dco.uscg.mil/nmc/"
+ },
+ "dispatch": {
+  "kind": "category",
+  "name": "Public safety telecommunicator / emergency medical dispatch course",
+  "partners": [
+   "udemy"
+  ],
+  "query": "911 dispatcher training",
+  "official": null
+ },
+ "ntd": {
+  "kind": "category",
+  "name": "Emergency management independent-study courses (FEMA EMI, free)",
+  "partners": [
+   "official_free"
+  ],
+  "query": "Emergency management independent-study courses (FEMA EMI, free)",
+  "official": "https://training.fema.gov/is/"
+ },
+ "fire_insp": {
+  "kind": "exam_prep",
+  "name": "NFPA Certified Fire Inspector I prep",
+  "provider": "NFPA",
+  "partners": [
+   "udemy"
+  ],
+  "query": "NFPA fire inspector",
+  "official": null
+ },
+ "firefighter": {
+  "kind": "category",
+  "name": "Firefighter I/II certification course (state fire academy)",
+  "partners": [
+   "official_free"
+  ],
+  "query": "Firefighter I/II certification course (state fire academy)",
+  "official": null
+ },
+ "guard": {
+  "kind": "category",
+  "name": "State security guard license course",
+  "partners": [
+   "udemy"
+  ],
+  "query": "security guard license training",
+  "official": null
+ },
+ "pi": {
+  "kind": "category",
+  "name": "State private investigator license course",
+  "partners": [
+   "udemy"
+  ],
+  "query": "private investigator course",
+  "official": null
+ },
+ "lifeguard": {
+  "kind": "category",
+  "name": "Lifeguarding course (American Red Cross or equivalent)",
+  "partners": [
+   "red_cross"
+  ],
+  "query": "lifeguard certification",
+  "official": "https://www.redcross.org/take-a-class/lifeguarding"
+ },
+ "asvab": {
+  "kind": "category",
+  "name": "ASVAB test prep",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "ASVAB prep",
+  "official": "https://www.officialasvab.com/"
+ },
+ "servsafe_h": {
+  "kind": "exam_prep",
+  "name": "ServSafe Food Handler course",
+  "provider": "National Restaurant Association",
+  "partners": [
+   "servsafe"
+  ],
+  "query": "ServSafe Food Handler",
+  "official": "https://www.servsafe.com/"
+ },
+ "servsafe_m": {
+  "kind": "exam_prep",
+  "name": "ServSafe Manager certification prep",
+  "provider": "National Restaurant Association",
+  "partners": [
+   "servsafe",
+   "udemy"
+  ],
+  "query": "ServSafe Manager",
+  "official": "https://www.servsafe.com/"
+ },
+ "alcohol": {
+  "kind": "category",
+  "name": "Responsible alcohol service training (state-approved, e.g. ServSafe Alcohol)",
+  "partners": [
+   "servsafe"
+  ],
+  "query": "responsible alcohol service training",
+  "official": "https://www.servsafe.com/"
+ },
+ "nasm": {
+  "kind": "exam_prep",
+  "name": "NASM Certified Personal Trainer (CPT) program",
+  "provider": "NASM",
+  "partners": [
+   "nasm"
+  ],
+  "query": "NASM CPT",
+  "official": "https://www.nasm.org/"
+ },
+ "ace": {
+  "kind": "exam_prep",
+  "name": "ACE Personal Trainer certification program",
+  "provider": "American Council on Exercise",
+  "partners": [
+   "ace_fitness"
+  ],
+  "query": "ACE personal trainer",
+  "official": "https://www.acefitness.org/"
+ },
+ "cosmo": {
+  "kind": "category",
+  "name": "State cosmetology license exam prep",
+  "partners": [
+   "udemy"
+  ],
+  "query": "cosmetology state board exam",
+  "official": null
+ },
+ "barber": {
+  "kind": "category",
+  "name": "State barber license exam prep",
+  "partners": [
+   "udemy"
+  ],
+  "query": "barber state board exam",
+  "official": null
+ },
+ "funeral": {
+  "kind": "exam_prep",
+  "name": "ICFSEB National Board Exam review (funeral service)",
+  "provider": "ICFSEB",
+  "partners": [
+   "udemy"
+  ],
+  "query": "funeral service national board exam",
+  "official": null
+ },
+ "arborist": {
+  "kind": "exam_prep",
+  "name": "ISA Certified Arborist exam prep",
+  "provider": "International Society of Arboriculture",
+  "partners": [
+   "udemy"
+  ],
+  "query": "ISA certified arborist",
+  "official": null
+ },
+ "pesticide": {
+  "kind": "category",
+  "name": "State pesticide applicator certification prep",
+  "partners": [
+   "udemy"
+  ],
+  "query": "pesticide applicator exam",
+  "official": null
+ },
+ "re_pre": {
+  "kind": "category",
+  "name": "State real-estate pre-licensing course",
+  "partners": [
+   "aceable",
+   "kaplan"
+  ],
+  "query": "real estate pre-licensing",
+  "official": null
+ },
+ "re_appr": {
+  "kind": "category",
+  "name": "Real estate appraiser qualifying education (AQB criteria)",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "appraiser qualifying education",
+  "official": null
+ },
+ "ins_pre": {
+  "kind": "category",
+  "name": "State insurance producer pre-licensing course",
+  "partners": [
+   "kaplan",
+   "aceable"
+  ],
+  "query": "insurance pre-licensing",
+  "official": null
+ },
+ "adjuster": {
+  "kind": "category",
+  "name": "Insurance adjuster licensing course (state)",
+  "partners": [
+   "kaplan",
+   "udemy"
+  ],
+  "query": "insurance adjuster license course",
+  "official": null
+ }
+}
