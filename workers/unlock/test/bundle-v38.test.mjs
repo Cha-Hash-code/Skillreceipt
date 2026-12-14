@@ -1,0 +1,33 @@
+// Checks the bundled v38 _worker.js (python3 make_zip_v38.py --variant preview --accounts on --worker-out /tmp/v38_worker.mjs)
+import test from "node:test";
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+import fs from "node:fs";
+import { makeD1 } from "./d1-shim.mjs";
+const file = process.env.V38_BUNDLE || "/tmp/v38_worker.mjs";
+const M = (f) => new URL("../migrations/" + f, import.meta.url).pathname;
+test("v38 bundle: static passthrough, health, admin locked, visit/click beacons count in D1 (no KV writes), accounts config, webhook signature enforced", { skip: !fs.existsSync(file) }, async () => {
+  const src = fs.readFileSync(file, "utf8");
+  assert.doesNotMatch(src, /^\s*import\b/m);
+  const worker = (await import(pathToFileURL(file).href + "?t=" + Date.now())).default;
+  const store = new Map(); let kvWrites = 0;
+  const kv = { async get(k) { return store.has(k) ? store.get(k) : null; }, async put(k, v) { kvWrites++; store.set(k, String(v)); }, async delete(k) { store.delete(k); }, async list() { return { keys: [], list_complete: true }; } };
+  const db = makeD1(M("0001_accounts_v37.sql"), M("0002_alerts_sender_v38.sql"), M("0003_visitors_v38.sql"));
+  const env = { ENTITLEMENTS_KV: kv, ACCOUNTS_DB: db, ACCOUNTS_ENABLED: "true", ASSETS: { async fetch(r) { return new Response("static:" + new URL(r.url).pathname); } }, STRIPE_SECRET_KEY: "rk_live_bundle_placeholder", STRIPE_WEBHOOK_SECRET: "whsec_b", ENTITLEMENT_SIGNING_SECRET: "sign_bundle_0123456789", ACCESS_TEAM_DOMAIN: "x.cloudflareaccess.com", ACCESS_AUD: "aud" };
+  const req = (p, init) => worker.fetch(new Request("https://skillreceipt.com" + p, init), env, null);
+  assert.equal(await (await req("/index.html")).text(), "static:/index.html");
+  assert.equal((await (await req("/api/health")).json()).ok, true);
+  assert.equal((await req("/api/admin/summary")).status, 401);
+  assert.equal((await req("/api/admin/visitors")).status, 401);
+  const ua = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/131 Safari/537.36", "CF-Connecting-IP": "192.0.2.10" };
+  assert.equal((await req("/api/visit", { method: "POST", headers: { ...ua, Cookie: "sr_internal=1" }, body: JSON.stringify({ p: "/" }) })).status, 204);
+  assert.equal(db.raw.prepare("SELECT COUNT(*) AS n FROM uv_day_ids").get().n, 0, "admin browser not counted");
+  for (let i = 0; i < 3; i++) assert.equal((await req("/api/visit", { method: "POST", headers: ua, body: JSON.stringify({ p: "/pricing.html" }) })).status, 204);
+  assert.equal((await req("/api/click", { method: "POST", headers: ua, body: JSON.stringify({ l: "treehouse" }) })).status, 204);
+  assert.equal(db.raw.prepare("SELECT SUM(n) AS n FROM uv_day_ids").get().n, 3);
+  assert.equal(db.raw.prepare("SELECT n FROM uv_clicks WHERE bucket = -1").get().n, 1);
+  assert.equal(kvWrites, 0, "no KV writes from the counters");
+  const cfg = await (await req("/api/account/config")).json();
+  assert.equal(cfg.enabled, true); assert.equal(cfg.version, "v38");
+  assert.equal((await req("/api/stripe/webhook", { method: "POST", headers: { "Stripe-Signature": "t=1,v1=00" }, body: "{}" })).status, 400);
+});

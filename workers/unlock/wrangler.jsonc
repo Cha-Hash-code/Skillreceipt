@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "skillreceipt-plus-unlock",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-25",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://skillreceipt.com",
+    "SITE_URL": "https://skillreceipt.com",
+    "FROM_EMAIL": "SkillReceipt <hello@skillreceipt.com>",
+    "ALLOW_DEV_MAGIC_LINK": "false"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "ENTITLEMENTS_KV",
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+      "preview_id": "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+    }
+  ]
+}
