@@ -1,0 +1,42 @@
+--- unlock-worker/src/accounts-v38.js	2026-11-28 10:55:08.744534745 -0500
++++ unlock-worker/src/accounts-v38.js	2026-12-01 11:13:32.866586335 -0500
+@@ -155,6 +155,19 @@
+   const sig = b64url(await hmac(env.ENTITLEMENT_SIGNING_SECRET, body));
+   return { active: true, entitlement: view, token: `${body}.${sig}` };
+ }
++/* v45: same Plus rule as the alerts sender / referrals-v40 compFor. Used at save time so a free
++   account cannot persist freq=daily or interns=true. Comp fields come from the already-loaded users row. */
++function compIsPlus(user, now) {
++  if (!user) return false;
++  if (user.comp_lifetime) return true;
++  const until = Number(user.comp_until);
++  return Number.isFinite(until) && until > now;
++}
++async function isPlusMember(env, user, now) {
++  if (compIsPlus(user, now)) return true;
++  const p = await plusFor(env, user && user.email, now);
++  return !!(p && p.active);
++}
+ 
+ /* ---------- sessions ---------- */
+ async function currentUser(request, env, now) {
+@@ -249,7 +262,9 @@
+     const a = body.alerts;
+     const roles = (Array.isArray(a.roles) ? a.roles : []).slice(0, LIMITS.roles).map((x) => ({ c: clip(x && x.c, 80), v: x && x.v ? clip(x.v, 80) : null, t: clip(x && x.t, 160) })).filter((x) => x.c);
+     const locs = (Array.isArray(a.locations) ? a.locations : []).slice(0, LIMITS.locations).map((x) => clip(x, 80)).filter(Boolean);
+-    const freq = a.freq === "daily" ? "daily" : "weekly";
++    const plus = await isPlusMember(env, u, now);
++    const freq = plus && a.freq === "daily" ? "daily" : "weekly";
++    const internOn = plus && !!a.interns;
+     const prev = await db.prepare("SELECT status FROM alert_subscriptions WHERE user_id = ?1").bind(uid).first();
+     const prevStatus = prev ? prev.status : "off";
+     /* The browser can only ask for "on" or "off". "confirmed" is set only by the emailed confirmation link. */
+@@ -261,7 +276,7 @@
+        ON CONFLICT(user_id) DO UPDATE SET roles = excluded.roles, locations = excluded.locations, freq = excluded.freq, interns = excluded.interns,
+          news = excluded.news, status = excluded.status, requested_at = COALESCE(excluded.requested_at, alert_subscriptions.requested_at),
+          unsub_at = excluded.unsub_at, updated_at = excluded.updated_at`
+-    ).bind(uid, JSON.stringify(roles), JSON.stringify(locs), freq, a.interns ? 1 : 0, itemJson(a.news || {}), status,
++    ).bind(uid, JSON.stringify(roles), JSON.stringify(locs), freq, internOn ? 1 : 0, itemJson(a.news || {}), status,
+       status === "pending" && prevStatus !== "pending" ? now : null, status === "off" && prevStatus !== "off" ? now : null, now));
+     if (status === "pending" && prevStatus !== "pending") confirmMail = true;
+   }

@@ -1,0 +1,33 @@
+--- site/js/config.js	2026-12-01 11:13:54.246303164 -0500
++++ site/js/config.js	2026-12-01 11:13:54.246303164 -0500
+@@ -22,7 +22,7 @@
+        Certification & license reminders lose the badge only together with reminderEmails = true, i.e. in the same
+        release that turns on the alerts-sender Worker (make_zip_v38.py --reminder-emails on). alertEmails stays false
+        (job-alert badge kept) until Charly approves after a real digest run. */
+-    plusReady: ["guides", "noads", "tracker"],
++    plusReady: ["guides", "noads", "tracker", "interns"],
+     alertEmails: false,
+     reminderEmails: false
+   },
+--- site/js/v9-account.js	2026-12-01 11:13:54.246303164 -0500
++++ site/js/v9-account.js	2026-12-01 11:13:54.246303164 -0500
+@@ -169,7 +169,7 @@
+       '<div class="fl9"><span>Roles</span><div class="chips9 chips9-x">' + a.roles.map(function (r, i) { return '<span class="chip9 is-on">' + esc(r.t) + ' <button type="button" aria-label="Remove ' + esc(r.t) + '" data-rmrole="' + i + '">×</button></span>'; }).join("") + "</div>" + (plus || a.roles.length < 1 ? '<div id="al9-jp"></div>' : '<p class="cite">Free: 1 role. <a href="' + href("pricing") + '">Plus</a>: unlimited roles and locations.</p>') + "</div>" +
+       '<label class="fl9"><span>Locations (comma separated)</span><input name="locs" value="' + esc(a.locations.join(", ")) + '" placeholder="e.g. Tampa FL, Remote"' + (plus ? "" : ' maxlength="40"') + "></label>" +
+       '<fieldset class="seg9"><legend>How often</legend>' + [["daily", "Daily"], ["weekly", "Weekly"]].map(function (f) { return '<label><input type="radio" name="freq" value="' + f[0] + '"' + (a.freq === f[0] ? " checked" : "") + (!plus && f[0] === "daily" ? " disabled" : "") + "> " + f[1] + (!plus && f[0] === "daily" ? " (Plus)" : "") + "</label>"; }).join("") + "</fieldset>" +
+-      '<label class="sw9"><input type="checkbox" name="interns"' + (a.interns ? " checked" : "") + (plus ? "" : " disabled") + '> <span><strong>Intern &amp; apprentice opportunity alerts</strong> — internships, registered apprenticeships and federal Pathways roles for your fields' + (plus ? "" : " (Plus)") + "</span></label></div>" +
++      '<label class="sw9"><input type="checkbox" name="interns"' + (a.interns ? " checked" : "") + (plus ? "" : " disabled") + '> <span><strong>Intern &amp; apprentice opportunity alerts</strong> — federal internships and Pathways roles from USAJOBS for your fields. Private-sector internships and apprenticeships are not included.' + (plus ? "" : " (Plus)") + "</span></label></div>" +
+             '<label class="ck9"><input type="checkbox" name="consent"' + (a.status !== "off" ? " checked" : "") + '> <span>Email me these job alerts. About 1–3 emails a week. Unsubscribe anytime. See the <a href="' + href("privacy") + '">Privacy Policy</a> and <a href="' + href("email-consent") + '">email consent</a>.</span></label>' +
+       '<p class="row9"><button class="btn">Save preferences</button><button type="button" class="btn btn-ghost" data-sample>Preview a sample digest</button>' + (a.status === "pending" && AU.isDemo ? '<button type="button" class="btn btn-ghost" data-confirm>Confirm email (demo)</button>' : a.status === "pending" ? '<span class="cite">Waiting for you to confirm by email.</span>' : "") + (a.status !== "off" ? '<button type="button" class="link-btn" data-unsub>Unsubscribe from everything</button>' : "") + "</p></form>";
+   }
+--- site/js/v9-pages.js	2026-12-01 11:13:54.246303164 -0500
++++ site/js/v9-pages.js	2026-12-01 11:13:54.246303164 -0500
+@@ -120,7 +120,7 @@
+     ["guides", "Every Make Money guide", "All 27 step-by-step guides unlocked, with costs, rules, scams to avoid and a first-week plan. Education, not an earnings promise."],
+     ["noads", "No ads", "No ad units are shown on pages while Plus is active in your browser."],
+     ["alerts", "Job alerts by email", "Pick roles and locations; get matches daily or weekly. Free accounts get 1 role, weekly."],
+-    ["interns", "Internship & apprenticeship alerts", "Early-career openings for your fields: internships, registered apprenticeships and federal Pathways roles."],
++    ["interns", "Internship & apprenticeship alerts", "Federal internships and Pathways roles from USAJOBS for your fields. Private-sector internships and apprenticeships are not included."],
+     ["resumes", "Unlimited resume versions", "Save a version per job you apply to. Free keeps 1."],
+     ["prep", "Interview prep packs", "Field-specific question packs and a STAR answer builder."],
+     ["pay", "Salary negotiation scripts", "Word-for-word scripts that use the official BLS median for your job as a reference point."],

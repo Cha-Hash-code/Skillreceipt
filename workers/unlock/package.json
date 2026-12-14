@@ -1,0 +1,13 @@
+{
+  "name": "skillreceipt-plus-unlock",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs test/v20.test.mjs test/admin.test.mjs test/admin-v25.test.mjs test/sr-track.test.mjs test/visitors-v34.test.mjs test/accounts-v37.test.mjs test/jobs-v37.test.mjs test/email-v37.test.mjs test/accounts-v38.test.mjs test/v38-mar55.test.mjs test/referrals-v40.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test:bundle": "node --test test/bundle-v38.test.mjs",
+    "test:bundle-v40": "V40_BUNDLE=/tmp/v40_worker.mjs node --test test/referrals-v40.test.mjs && V38_BUNDLE=/tmp/v40_worker.mjs node --test test/bundle-v38.test.mjs"
+  }
+}

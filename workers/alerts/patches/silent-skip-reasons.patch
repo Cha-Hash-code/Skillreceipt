@@ -1,0 +1,17 @@
+--- a/src/sender.js
++++ b/src/sender.js
+@@ -330,12 +330,12 @@
+     for (const a of rows) {
+       if (left <= 0) { summary.deferred++; continue; }
+       const ref = `dig:${a.user_id}:${today}`;
+-      if (sent.has(ref)) continue;
++      if (sent.has(ref)) { skip("already_sent_today"); continue; }
+       if (!allow(a.email)) { skip("test_only"); continue; }
+       const plus = await plusFor(a.user_id, a.email, a);
+       const freq = plus && a.freq === "daily" ? "daily" : "weekly";
+       const since = now - (freq === "daily" ? 20 * HOUR : 6.5 * DAY);
+-      if (a.last_checked_at && a.last_checked_at >= since) continue;
++      if (a.last_checked_at && a.last_checked_at >= since) { skip("not_due"); continue; }
+       const roles = parse(a.roles, []).filter((x) => x && x.t).slice(0, plus ? 10 : 1);
+       if (!roles.length) { skip("no_roles"); continue; }
+       if (a.supp) { skip("suppressed"); continue; }

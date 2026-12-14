@@ -1,0 +1,19 @@
+# Copy to .dev.vars for local `wrangler dev` testing ONLY. Never commit .dev.vars.
+# In production, set each value with `wrangler secret put <NAME>`.
+
+# From Stripe Dashboard -> Developers -> Webhooks (use `whsec_...` from test endpoint or `stripe listen`)
+STRIPE_WEBHOOK_SECRET=whsec_test_replace_me
+
+# Optional: Stripe secret or restricted key (rk_test_... / sk_test_...) for /plus/claim-session and /plus/portal
+STRIPE_SECRET_KEY=rk_test_replace_me
+
+# Random 32+ byte secret for signing Plus entitlement tokens (`openssl rand -hex 32`)
+ENTITLEMENT_SIGNING_SECRET=replace_with_random_hex_secret
+
+# Optional: Resend API key for sending magic-link emails in production
+RESEND_API_KEY=re_replace_me
+
+# Local dev only: set to "true" in .dev.vars if you want /plus/magic-link to return devPreviewLink without an email API key
+ALLOW_DEV_MAGIC_LINK=true
+ALLOWED_ORIGIN=http://127.0.0.1:4173
+SITE_URL=http://127.0.0.1:4173

@@ -1,0 +1,9 @@
+{
+  "name": "skillreceipt-alerts-sender-v92",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/sender.test.mjs test/title-filter.test.mjs test/bundle.test.mjs test/test-only-allowlist.test.mjs test/test-only-logging.test.mjs test/plus-comp.test.mjs test/intern-alerts.test.mjs test/accounts-plus-save.test.mjs test/silent-skip.test.mjs test/billing-annual.test.mjs",
+    "build": "python3 build_sender.py"
+  }
+}

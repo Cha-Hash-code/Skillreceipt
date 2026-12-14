@@ -1,0 +1,16 @@
+    /* v92: Plus billing notices (src/billing-v92.js). Runs only after the existing handler accepted the Stripe signature (200). */
+    if (p === "/api/admin/billing/price-notice") return __srBilling92.priceNoticeRoute(request, env, __srAdmin.verifyAccess);
+    if (p === "/api/stripe/webhook" && request.method === "POST") {
+      const raw = await request.clone().text().catch(() => "");
+      const res = await __srV40.fetch(request, env, ctx);
+      if (res.status === 200) {
+        let ev = null, dup = false;
+        try { ev = JSON.parse(raw); } catch { ev = null; }
+        try { dup = !!(await res.clone().json()).duplicate; } catch { dup = false; }
+        if (ev && !dup) {
+          const task = __srBilling92.onStripeEvent(env, ev).catch((e) => console.error("[billing] hook", e && e.message));
+          if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(task); else await task;
+        }
+      }
+      return res;
+    }
