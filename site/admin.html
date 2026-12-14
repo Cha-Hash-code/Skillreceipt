@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>SkillReceipt Admin</title>
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--ink2:#4a5260;--ink3:#7b8494;--line:#e3e6eb;--blue:#2563eb;--blue2:#93b4f8;--green:#15803d;--amber:#b45309;--red:#b91c1c;--chip:#eef1f5;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a20;--ink:#eef0f3;--ink2:#b8bfca;--ink3:#8a93a2;--line:#2a2f38;--blue:#6ea0ff;--blue2:#2f4f8f;--green:#4ade80;--amber:#fbbf24;--red:#f87171;--chip:#222730}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;font-weight:650;font-size:16px}.brand img{width:26px;height:26px;border-radius:6px}
+.live{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2)}.dot{width:8px;height:8px;border-radius:50%;background:var(--ink3)}.dot.on{background:var(--green)}.dot.err{background:var(--red)}
+.sp{flex:1}.meta{color:var(--ink3);font-size:12px}
+button,.btn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;cursor:pointer}button:hover{border-color:var(--ink3)}
+label.tg{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
+.rangebar{max-width:1320px;margin:0 auto;padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px}
+.rangebar .from{font-weight:620}.rangebar .src{color:var(--ink3);font-size:12px}.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{border:0;border-radius:0;padding:5px 11px}.seg button.on{background:var(--blue);color:#fff}
+.rangebar input[type=datetime-local]{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:var(--card);color:var(--ink)}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--amber);margin-left:4px;white-space:nowrap}
+.banner{display:none;margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.banner.show{display:block}.banner.bad{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.kpi .l{color:var(--ink2);font-size:12px}.kpi .v{font-size:24px;font-weight:650;margin:4px 0 2px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi .d{color:var(--ink3);font-size:12px;min-height:16px}
+.kpi .v.na{font-size:15px;font-weight:550;color:var(--ink3);padding:6px 0 3px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;min-width:0}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s6{grid-column:span 6}.s4{grid-column:span 4}
+@media(max-width:1000px){.s8,.s6,.s4{grid-column:span 12}}
+.card h2{font-size:15px;margin:0;font-weight:650}.ch{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink2);white-space:nowrap}.pill.ok{color:var(--green)}.pill.warn{color:var(--amber)}.pill.bad{color:var(--red)}
+.sub{color:var(--ink3);font-size:12px;margin:8px 0 0}
+.setup{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--ink2);font-size:13px}.setup b{color:var(--ink)}.setup ul{margin:6px 0 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink3);font-weight:550;font-size:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.stat .l{color:var(--ink3);font-size:12px}.stat .v{font-size:18px;font-weight:620}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--ink3);font-size:11px}
+.empty{color:var(--ink3);font-size:13px;padding:6px 0}
+ul.todo{margin:0;padding-left:18px}ul.todo li{margin:4px 0}.links{display:flex;flex-wrap:wrap;gap:8px}.links a{color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:13px}
+
+.sample{display:none;margin:0 0 16px;padding:10px 14px;border-radius:12px;border:1px dashed var(--amber);background:var(--card);color:var(--amber);font-size:13px;font-weight:620}
+.sample.show{display:block}
+.pix{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.pix .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.pix .row{grid-template-columns:1fr}}
+.pix label.f{display:block;font-size:12px;color:var(--ink2);margin:0 0 6px}
+.pix input[type=text]{font:inherit;font-size:13px;width:100%;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--card);color:var(--ink)}
+.pix .hint{color:var(--ink3);font-size:12px;margin:8px 0 0}
+
+/* v52 */
+.info{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border-radius:50%;border:1px solid var(--ink3);background:transparent;color:var(--ink3);font:600 10px/1 system-ui;cursor:pointer;vertical-align:middle;margin-left:2px}.info:hover,.info:focus-visible{color:var(--blue);border-color:var(--blue)}
+.more{font-size:12px;padding:3px 9px;color:var(--blue);border-color:var(--line)}
+.asof{color:var(--ink3);font-size:11px;margin-right:4px;white-space:nowrap}
+.kpi.click,.stat.click{cursor:pointer}.kpi.click:hover,.kpi.click:focus-visible{border-color:var(--blue);outline:none}.stat.click:hover .v{color:var(--blue)}
+.pop{display:none;position:absolute;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:13px;line-height:1.45}.pop.show{display:block}
+.pop p{margin:6px 0 0}.pop span,.def span{display:block;font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}.pop .w,.def .w{color:var(--amber)}
+.dback{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}.dback.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);background:var(--bg);border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:transform .18s ease;display:flex;flex-direction:column;visibility:hidden}.drawer.show{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card)}.dh h2{margin:0;font-size:17px}
+#dBody{padding:14px 18px 40px;overflow:auto;flex:1}
+.dmeta{font-size:12px;color:var(--ink3);margin-bottom:8px}.def{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}.def p{margin:6px 0 0}.def p:first-child{margin-top:0}
+.flt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;font-size:13px}.flt select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin:12px 0;font-size:13px;color:var(--ink2)}.pager button:disabled{opacity:.4;cursor:default}
+.asofline{font-size:12px;color:var(--ink3);margin-bottom:4px}.chk{font-size:12px;padding:2px 8px}
+.filters{max-width:1320px;margin:0 auto;padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}.filters .lbl{color:var(--ink3);font-size:12px}
+.filters input[type=date]{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:4px 8px;background:var(--card);color:var(--ink)}
+details.adv{max-width:1320px;margin:0 auto;padding:0 20px 10px;font-size:12px;color:var(--ink3)}details.adv summary{cursor:pointer}details.adv .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:13px}
+#dBody td,#dBody th{padding:6px 6px;font-size:12.5px}#dBody td:first-child{white-space:nowrap}
+@media(max-width:700px){.drawer{width:100vw}}
+
+/* v53 */
+.jh h2{margin:6px 0 2px;font-size:17px}.jh p{margin:0 0 4px;color:var(--ink2);font-size:13px;max-width:980px}
+.fn{margin:4px 0 8px}.fnt{font-weight:620;margin-bottom:4px}.fnr{display:grid;grid-template-columns:minmax(0,1.5fr) 96px minmax(0,1.5fr);gap:8px;align-items:center;padding:3px 0;font-size:13px}
+.fnc{color:var(--ink2,#334);font-size:12px}.fnc b{font-weight:650}.fnn{display:flex;gap:6px;align-items:baseline;justify-content:flex-end}.fnn span{color:var(--ink3);font-size:11.5px}.fnb{height:14px;background:var(--chip);border-radius:4px;overflow:hidden}.fnb i{display:block;height:100%;background:var(--blue)}.fnd{color:var(--amber);font-size:11.5px;margin:0 0 2px 8px}
+.flr{padding:6px 0;border-bottom:1px solid var(--line)}.flh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.flp{font-size:13px}.flp em{font-style:normal;color:var(--ink3);margin:0 5px}.flb{height:5px;background:var(--chip);border-radius:3px;margin-top:4px}.flb i{display:block;height:100%;background:var(--blue);border-radius:3px;opacity:.6}
+tr.jr{cursor:pointer}tr.jr:hover td{background:var(--chip)}.stat[data-jk]{cursor:pointer}.stat[data-jk]:hover .v{color:var(--blue)}
+.seg+.flw,.seg+.empty{margin-top:8px}
+@media(max-width:700px){.fnr{grid-template-columns:1fr 84px 1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><img src="/assets/brand/logo-icon-512.png" alt="">SkillReceipt Admin</div>
+  <span class="live"><span class="dot" id="dot"></span><span id="liveTxt">Connecting…</span></span>
+  <span class="sp"></span>
+  <span class="meta" id="who"></span>
+  <span class="meta" id="updated"></span>
+  <label class="tg"><input type="checkbox" id="auto" checked> Auto-refresh 30s</label>
+  <button id="refresh" type="button">Refresh now</button>
+</div>
+<div class="filters" id="filters">
+  <span class="lbl">Show</span>
+  <span class="seg" role="group" aria-label="Date range"><button type="button" id="p_today">Today</button><button type="button" id="p_7d">7 days</button><button type="button" id="p_30d">30 days</button><button type="button" id="p_since" class="on">Since start</button><button type="button" id="p_all">All time</button></span>
+  <span class="lbl">or from</span><input type="date" id="customFrom" aria-label="Start date, Eastern Time"><button type="button" id="p_custom">Apply</button>
+  <label class="tg" title="Hides your own accounts, admin emails, +test addresses and example.com style addresses from counts and lists."><input type="checkbox" id="testTg" checked> Hide test and internal accounts</label>
+  <span class="meta" id="asOf"></span>
+</div>
+<details class="adv"><summary>Advanced: default start date and this browser</summary><div class="row" id="rangebar">
+  <span>Counting from <span class="from" id="fromTxt">…</span> <span class="src" id="fromSrc"></span></span>
+  <button type="button" id="resetNow" title="Start counting from this moment">Reset to now</button>
+  <input type="datetime-local" id="startInput" aria-label="Start date and time, Eastern Time"><button type="button" id="setStart">Set start (ET)</button>
+  <button type="button" id="useDefault" title="Go back to the default start date">Use default</button>
+  <label class="tg" title="Your visits and clicks in this browser are not counted. A first-party cookie (sr_internal) is stored on skillreceipt.com."><input type="checkbox" id="internalTg"> Exclude this browser from stats</label>
+</div></details></header>
+<main>
+  <div class="banner" id="banner"></div>
+  <div class="sample" id="sampleBanner">SAMPLE DATA — this is a local preview with invented numbers. It is not live SkillReceipt data.</div>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card s6" id="w-signups"></div>
+    <div class="card s6" id="w-alerts"></div>
+    <div class="card s6" id="w-emails"></div>
+    <div class="card s6" id="w-referrals"></div>
+    <div class="s12" id="jhead"></div>
+    <div class="card s12" id="w-j-funnels"></div>
+    <div class="card s6" id="w-j-friction"></div>
+    <div class="card s6" id="w-j-entry"></div>
+    <div class="card s6" id="w-j-pages"></div>
+    <div class="card s6" id="w-j-flows"></div>
+    <div class="card s8" id="w-traffic"></div>
+    <div class="card s4" id="w-health"></div>
+    <div class="card s12" id="w-retarget"></div>
+    <div class="card s12" id="w-sources"></div>
+    <div class="card s8" id="w-revenue"></div>
+    <div class="card s4" id="w-subs"></div>
+    <div class="card s6" id="w-funnel"></div>
+    <div class="card s6" id="w-search"></div>
+    <div class="card s12" id="w-checkouts"></div>
+    <div class="card s6" id="w-recentsubs"></div>
+    <div class="card s6" id="w-renewals"></div>
+    <div class="card s6" id="w-failed"></div>
+    <div class="card s6" id="w-events"></div>
+    <div class="card s6" id="w-clicks"></div>
+    <div class="card s6" id="w-plus"></div>
+    <div class="card s8" id="w-todo"></div>
+    <div class="card s4" id="w-links"></div>
+  </section>
+  <p class="sub">Data comes from the SkillReceipt Worker and is cached 15 seconds to 15 minutes per source; every card shows its own "as of" time. Cards follow the date range chosen at the top; cards marked "right now" ignore it. Click any number or "Details" for the breakdown, and the i icon for what it means. Widgets that are not connected say what is missing instead of showing numbers. Emails are masked; no card data or secrets are ever sent to this page.</p>
+</main>
+<div class="pop" id="pop" role="dialog" aria-label="Explanation"></div>
+<div class="dback" id="dback"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Details"><div class="dh"><h2 id="dTitle">Details</h2><button type="button" id="dClose">Close</button></div><div id="dBody"></div></aside>
+<script>
+(function(){
+"use strict";
+var TZ="America/New_York", REFRESH=30000, timer=null, busy=false, last=null, MODE="since", RANGE=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(c,cur){if(c==null||isNaN(c))return "—";return new Intl.NumberFormat("en-US",{style:"currency",currency:(cur||"usd").toUpperCase()}).format(c/100)}
+function num(n){return n==null?"—":new Intl.NumberFormat("en-US").format(n)}
+function pct(x){return x==null?"—":(x*100).toFixed(x<0.1&&x>0?1:0)+"%"}
+function etTime(ms,withDate){if(!ms)return "—";var o={timeZone:TZ,hour:"numeric",minute:"2-digit"};if(withDate!==false){o.month="short";o.day="numeric"}return new Intl.DateTimeFormat("en-US",o).format(new Date(ms))+" ET"}
+function etDay(ms){return new Intl.DateTimeFormat("en-US",{timeZone:TZ,month:"short",day:"numeric",year:"numeric"}).format(new Date(ms))}
+function pill(st){var m={ok:["Connected","ok"],needs_setup:["Needs setup","warn"],needs_permission:["Needs permission","warn"],error:["Error","bad"]}[st]||[st||"—",""];return '<span class="pill '+m[1]+'">'+esc(m[0])+'</span>'}
+function head(title,sec,extra){return '<div class="ch"><h2>'+esc(title)+'</h2><span>'+(extra||"")+(sec?pill(sec.status):"")+'</span></div>'}
+function setupBox(sec,how){if(!sec)return "";var h='<div class="setup">';if(sec.status==="needs_setup")h+='<b>Not connected yet.</b> Missing:';else if(sec.status==="needs_permission")h+='<b>Connected, but access was refused.</b>';else h+='<b>Could not load this source.</b>';
+  if(sec.missing&&sec.missing.length)h+='<ul>'+sec.missing.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul>';
+  if(sec.error)h+='<div class="sub">'+esc(sec.error)+'</div>';if(how)h+='<div class="sub">'+esc(how)+'</div>';return h+'</div>'}
+function table(cols,rows,numCols){numCols=numCols||[];if(!rows.length)return '<div class="empty">Nothing yet.</div>';
+  return '<div class="tw"><table><thead><tr>'+cols.map(function(c,i){return '<th'+(numCols.indexOf(i)>=0?' class="n"':'')+'>'+esc(c)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(numCols.indexOf(i)>=0?' class="n"':'')+'>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function lineChart(series,labels,opt){opt=opt||{};var W=640,H=opt.h||170,P={l:44,r:12,t:12,b:24};var all=[];series.forEach(function(s){all=all.concat(s.values)});var max=Math.max.apply(null,all.concat([opt.min||1]));
+  var n=labels.length,x=function(i){return P.l+(n<=1?0:i*(W-P.l-P.r)/(n-1))},y=function(v){return H-P.b-(v/max)*(H-P.t-P.b)};
+  var g='';for(var k=0;k<=3;k++){var v=max*k/3,yy=y(v);g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(P.l-6)+'" y="'+(yy+4)+'" text-anchor="end">'+esc(opt.fmt?opt.fmt(v):Math.round(v))+'</text>'}
+  var ticks=[0,Math.round((n-1)/3),Math.round(2*(n-1)/3),n-1].filter(function(v,i,a){return v>=0&&a.indexOf(v)===i});ticks.forEach(function(i){g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(labels[i]||"")+'</text>'});
+  var cols=["var(--blue)","var(--amber)"];series.forEach(function(s,si){var d=s.values.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)}).join(" ");
+    if(si===0&&n>1)g+='<path d="'+d+' L'+x(n-1)+' '+(H-P.b)+' L'+x(0)+' '+(H-P.b)+' Z" fill="var(--blue)" opacity=".08"/>';g+='<path d="'+d+'" fill="none" stroke="'+cols[si%2]+'" stroke-width="2"/>'});
+  var leg=series.length>1?'<div class="sub">'+series.map(function(s,i){return '<span style="color:'+cols[i]+'">■</span> '+esc(s.name)}).join(" &nbsp; ")+'</div>':"";
+  return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opt.label||"chart")+'">'+g+'</svg>'+leg}
+function hbars(items,fmt){if(!items.length)return '<div class="empty">Nothing yet.</div>';var max=Math.max.apply(null,items.map(function(i){return i.v}).concat([1]));var W=640,row=26,H=items.length*row+4,L=170;var g='';
+  items.forEach(function(it,i){var w=(it.v/max)*(W-L-70);g+='<text x="0" y="'+(i*row+17)+'" style="fill:var(--ink2)">'+esc(String(it.k).slice(0,26))+'</text><rect x="'+L+'" y="'+(i*row+6)+'" width="'+Math.max(w,2)+'" height="14" rx="3" fill="var(--blue)"/><text x="'+(L+Math.max(w,2)+6)+'" y="'+(i*row+17)+'">'+esc(fmt?fmt(it.v):num(it.v))+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'">'+g+'</svg>'}
+function shortDate(d){var p=String(d).split("-");return p.length===3?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]+" "+(+p[2]):d}
+var PLAN={monthly:"Monthly",yearly:"Yearly",pass:"1-Year Pass",unknown:"Other"};
+function RL(sec,allDays){if(MODE==="all")return allDays?"all time (last "+allDays+" days)":"all time";var w=sec&&sec.window;var from=w&&w.fromMs?w.fromMs:(RANGE?RANGE.startMs:null);return "since "+etTime(from)+(w&&w.clamped?" (capped)":"")}
+function SL(){return PRESET==="since"?"since start":presetLabel()}
+
+function render(j){
+  var st=j.stripe||{},tr=j.traffic||{},se=j.search||{},en=j.entitlements||{},ev=j.events||{},ck=j.clicks||{},he=j.health||{},vis=j.visitors||{},rtg=j.retargeting||{};var cur=st.currency||"usd";
+  var sampleOn=!!((vis.sample)||(rtg.sample)||location.hostname==="127.0.0.1"||location.hostname==="localhost");
+  $("sampleBanner").className="sample"+(sampleOn?" show":"");
+  $("kpis").innerHTML=kpiHtml(j);membersCards();journeyCards();
+
+  // Traffic
+  var h=head("Traffic · Cloudflare Web Analytics · "+RL(tr,30),tr);
+  if(tr.status==="ok"){var days=tr.days||[];h+='<div class="stats"><div class="stat"><div class="l">Visits today</div><div class="v">'+num(tr.today.visits)+'</div></div><div class="stat"><div class="l">Visits '+esc(SL())+'</div><div class="v">'+num(tr.total.visits)+'</div></div><div class="stat"><div class="l">Page views '+esc(SL())+'</div><div class="v">'+num(tr.total.pageviews)+'</div></div><div class="stat"><div class="l">Page views today</div><div class="v">'+num(tr.today.pageviews)+'</div></div></div>';
+    if(vis.status==="ok"){h+='<div class="sub">First-party unique visitors (not the same as Cloudflare visits)</div><div class="stats"><div class="stat"><div class="l">Unique today</div><div class="v">'+num(vis.today.uniques)+'</div></div><div class="stat"><div class="l">Unique 7 days</div><div class="v">'+num(vis.d7.uniques)+'</div></div><div class="stat"><div class="l">Unique 30 days</div><div class="v">'+num(vis.d30.uniques)+'</div></div><div class="stat"><div class="l">Unique '+esc(SL())+'</div><div class="v">'+num(vis.range.uniques)+'</div></div></div>';
+      if((vis.days||[]).length>1)h+=lineChart([{name:"Unique visitors",values:vis.days.map(function(d){return d.uniques})},{name:"Page views",values:vis.days.map(function(d){return d.pageviews})}],vis.days.map(function(d){return shortDate(d.date)}),{label:"First-party unique visitors and page views per day"});
+    }
+    if(tr.empty)h+='<div class="empty">No visits recorded in this range yet. Cloudflare usually shows new visits within a few minutes.</div>';
+    if(days.length>1)h+=lineChart([{name:"Visits",values:days.map(function(d){return d.visits})},{name:"Page views",values:days.map(function(d){return d.pageviews})}],days.map(function(d){return shortDate(d.date)}),{label:"Visits and page views per day"});
+    var L=esc(SL());
+    h+='<div class="two"><div><div class="sub">Top pages, '+L+' (admin and API paths left out)</div>'+table(["Page","Views"],(tr.paths||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'</div><div><div class="sub">Countries, '+L+'</div>'+table(["Country","Views"],(tr.countries||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'<div class="sub">Referrers, '+L+'</div>'+table(["Source","Views"],(tr.referrers||[]).map(function(r){return [r.key||"Direct",num(r.pageviews)]}),[1])+'<div class="sub">Devices, '+L+'</div>'+table(["Device","Views"],(tr.devices||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'</div></div><p class="sub">'+esc(tr.note||"")+(tr.adminExcludedFromTotals?"":" Admin page views were subtracted from the totals by hand.")+' Cloudflare only counts visitors who accepted Analytics, and its daily bars are UTC days (a UTC day ends at 7 PM ET), so these numbers read lower than the unique-visitor counts.</p>'}
+  else{h+=setupBox(tr,tr.hint||(tr.status==="needs_setup"?"Turn on Web Analytics for the Pages project, then add CF_API_TOKEN, CF_ACCOUNT_ID and CF_WA_SITE_TAG (see the setup guide).":"Cloudflare did not return data this time. The page retries every 30 seconds; if it keeps failing, check the token and cloudflarestatus.com."));if(tr.httpStatus)h+='<p class="sub">Cloudflare API answered HTTP '+esc(tr.httpStatus)+(tr.attempts&&tr.attempts.length>1?" after "+tr.attempts.length+" tries with simpler filters":"")+'.</p>'}
+  $("w-traffic").innerHTML=h;
+
+  // Health
+  h=head("Site health",he);
+  if(he.status==="ok"){var c=he.configured||{};var flag=function(b){return b?"Yes":"No"};
+    h+=table(["Check","Status","ms"],(he.checks||[]).map(function(x){return [x.path,x.ok?"OK "+x.status:"Fail "+x.status,x.ms]}),[2]);
+    h+=table(["Setting","Set"],[["KV",he.kv&&he.kv.ok?"OK ("+he.kv.ms+" ms)":"Fail"],["Stripe key",c.stripeKey?"Yes ("+c.stripeKeyMode+")":"No"],["Webhook secret",flag(c.webhookSecret)],["Signing secret",flag(c.signingSecret)],["Access check",flag(c.access)],["Web Analytics API",flag(c.cloudflareAnalytics)],["Search Console",flag(c.searchConsole)],["Magic-link email",flag(c.magicLinkEmail)]]);
+    if(st.permissions)h+='<p class="sub">Stripe key access: balance '+esc(st.permissions.balance)+', invoices '+esc(st.permissions.invoices)+', customers '+esc(st.permissions.customers)+'.</p>';
+  } else h+=setupBox(he);
+  $("w-health").innerHTML=h;
+
+  // Revenue
+  h=head("Revenue · Stripe · "+RL(st),st);
+  if(st.status==="ok"){var rd=st.revenue.byDay||[];h+='<div class="stats"><div class="stat"><div class="l">Today</div><div class="v">'+money(st.revenue.today,cur)+'</div></div><div class="stat"><div class="l">'+esc(SL().replace(/^./,function(c){return c.toUpperCase()}))+'</div><div class="v">'+money(st.revenue.total,cur)+'</div></div><div class="stat"><div class="l">Last 7 days</div><div class="v">'+money(st.revenue.d7,cur)+'</div></div><div class="stat"><div class="l">Refunded</div><div class="v">'+money(st.revenue.refunds,cur)+'</div></div><div class="stat"><div class="l">Stripe balance</div><div class="v">'+(st.balance?money(st.balance.available,cur):"Needs permission")+'</div></div></div>';
+    h+=lineChart([{name:"Net revenue",values:rd.map(function(d){return d.net})}],rd.map(function(d){return shortDate(d.date)}),{fmt:function(v){return money(v,cur).replace(/\.00$/,"")},label:"Net revenue per day"});
+    h+='<p class="sub">'+esc(st.revenue.note)+'. Days are Eastern Time. Live-mode payments only'+(st.testExcluded?" ("+num(st.testExcluded)+" test-mode objects left out)":"")+'.'+(st.truncated?' Some lists were longer than 300 items and were cut off.':'')+'</p>'}
+  else h+=setupBox(st,"Stripe restricted key needs Read on Checkout Sessions, Subscriptions, Customers and Charges.");
+  $("w-revenue").innerHTML=h;
+
+  // Subs
+  h=head("Subscriptions · "+RL(st),st);
+  if(st.status==="ok"){var s=st.subscriptions,aa=s.allActive||{};h+='<div class="stats"><div class="stat"><div class="l">Started</div><div class="v">'+num(s.started)+'</div></div><div class="stat"><div class="l">Still active</div><div class="v">'+num(s.active)+'</div></div><div class="stat"><div class="l">Monthly</div><div class="v">'+num(s.monthly)+'</div></div><div class="stat"><div class="l">Yearly</div><div class="v">'+num(s.yearly)+'</div></div><div class="stat"><div class="l">Past due</div><div class="v">'+num(s.pastDue)+'</div></div><div class="stat"><div class="l">Canceled</div><div class="v">'+num(s.canceled)+'</div></div><div class="stat"><div class="l">New MRR</div><div class="v">'+money(s.mrr,cur)+'</div></div><div class="stat"><div class="l">New customers</div><div class="v">'+(st.customers?num(st.customers.count)+(st.customers.more?"+":""):"—")+'</div></div></div>';
+    h+='<p class="sub">Right now, all time: '+num(aa.active)+' active subscriptions, MRR '+money(aa.mrr,cur)+', ARR '+money(aa.arr,cur)+'.</p>'}
+  $("w-subs").innerHTML=h;
+
+  // Funnel
+  h=head("Checkout funnel · "+RL(st),st);
+  if(st.status==="ok"){var f=st.funnel;h+=hbars([{k:"Opened",v:f.opened},{k:"Completed",v:f.completed},{k:"Still open",v:f.open},{k:"Expired / abandoned",v:f.expired}]);
+    h+=table(["Plan","Opened","Completed","Conversion"],Object.keys(f.byPlan||{}).map(function(p){var b=f.byPlan[p];return [PLAN[p]||p,num(b.opened),num(b.completed),pct(b.opened?b.completed/b.opened:null)]}),[1,2,3]);
+    h+='<p class="sub">Today: '+num(f.today.opened)+' opened, '+num(f.today.completed)+' completed.'+(st.beforeStart&&st.beforeStart.note?' <b>'+esc(st.beforeStart.note)+'</b> Switch to All time to see them.':'')+'</p>'}
+  else h+=setupBox(st);
+  $("w-funnel").innerHTML=h;
+
+  // Search
+  h=head("Google Search Console · "+RL(se,28),se);
+  if(se.status==="ok"){var sd=se.days||[];h+='<div class="stats"><div class="stat"><div class="l">Clicks</div><div class="v">'+num(se.total.clicks)+'</div></div><div class="stat"><div class="l">Impressions</div><div class="v">'+num(se.total.impressions)+'</div></div><div class="stat"><div class="l">CTR</div><div class="v">'+pct(se.total.ctr)+'</div></div><div class="stat"><div class="l">Clicks, last 7 days</div><div class="v">'+num(se.d7.clicks)+'</div></div></div>';
+    h+=sd.length?lineChart([{name:"Impressions",values:sd.map(function(d){return d.impressions})},{name:"Clicks",values:sd.map(function(d){return d.clicks})}],sd.map(function(d){return shortDate(d.key)}),{label:"Search clicks and impressions"}):'<div class="empty">Google has not reported any search impressions yet.</div>';
+    h+='<div class="sub">Top queries</div>'+table(["Query","Clicks","Impr.","Pos."],(se.queries||[]).map(function(r){return [r.key,num(r.clicks),num(r.impressions),r.position?r.position.toFixed(1):"—"]}),[1,2,3]);
+    h+='<div class="sub">Top pages</div>'+table(["Page","Clicks","Impr."],(se.pages||[]).map(function(r){return [String(r.key).replace("https://skillreceipt.com",""),num(r.clicks),num(r.impressions)]}),[1,2]);
+    h+='<div class="two"><div><div class="sub">Countries</div>'+table(["Country","Clicks","Impr."],(se.countries||[]).map(function(r){return [String(r.key).toUpperCase(),num(r.clicks),num(r.impressions)]}),[1,2])+'</div><div><div class="sub">Devices</div>'+table(["Device","Clicks","Impr."],(se.devices||[]).map(function(r){return [r.key,num(r.clicks),num(r.impressions)]}),[1,2])+'</div></div>';
+    h+='<div class="sub">Sitemaps</div>'+table(["Sitemap","Submitted","Indexed","Errors"],(se.sitemaps||[]).map(function(m){return [String(m.path).replace("https://skillreceipt.com",""),num(m.submitted),num(m.indexed),num(m.errors)]}),[1,2,3])+'<p class="sub">'+esc(se.note)+'</p>'}
+  else{h+=setupBox(se,"Create a Google service account, add its email to the Search Console property, and store its JSON key as GSC_SERVICE_ACCOUNT_JSON.");if(se.lastSynced)h+='<p class="sub">Last synced '+etTime(se.lastSynced.at)+': '+num(se.lastSynced.d28.clicks)+' clicks, '+num(se.lastSynced.d28.impressions)+' impressions ('+esc(SL())+').</p>'}
+  $("w-search").innerHTML=h;
+
+  // Checkouts
+  h=head("Recent checkouts · "+RL(st),st);
+  h+=st.status==="ok"?table(["Created","Plan","Amount","Status","Payment","Customer"],(st.recentCheckouts||[]).map(function(r){return [etTime(r.created),PLAN[r.plan]||r.plan,money(r.amount,r.currency),r.status+(r.beforeStart?" · before start date":""),r.paymentStatus,r.email||"—"]}),[2])+(st.beforeStart&&st.beforeStart.note?'<p class="sub">'+esc(st.beforeStart.note)+'</p>':''):setupBox(st);
+  $("w-checkouts").innerHTML=h;
+  h=head("Recent subscriptions · "+RL(st),st);
+  h+=st.status==="ok"?table(["Created","Plan","Status","Renews / ends","Customer"],(st.recentSubs||[]).map(function(r){return [etTime(r.created),PLAN[r.plan]||r.plan,r.status+(r.cancelAtPeriodEnd?" (cancels at end)":"")+(r.beforeStart?" · before start date":""),r.periodEnd?etDay(r.periodEnd):"—",r.email||"—"]})):setupBox(st);
+  $("w-recentsubs").innerHTML=h;
+  h=head("Upcoming renewals · next 30 days",st,'<span class="meta">'+"all active subscriptions"+'</span>');
+  h+=st.status==="ok"?table(["Date","Plan","Per month","Will renew","Customer"],(st.renewals||[]).map(function(r){return [etDay(r.at),PLAN[r.plan]||r.plan,money(r.amountMonthly,cur),r.cancelAtPeriodEnd?"No, cancels":"Yes",r.email||"—"]}),[2]):setupBox(st);
+  $("w-renewals").innerHTML=h;
+  h=head("Failed payments and refunds · "+RL(st),st);
+  if(st.status==="ok"){h+='<div class="stats"><div class="stat"><div class="l">Failed charges</div><div class="v">'+num(st.failed.charges)+'</div></div><div class="stat"><div class="l">Invoices retrying</div><div class="v">'+(st.failed.invoicesOpenRetrying==null?"Needs permission":num(st.failed.invoicesOpenRetrying))+'</div></div><div class="stat"><div class="l">Refunds</div><div class="v">'+num(st.revenue.refundCount)+'</div></div></div>';
+    h+='<div class="sub">Failed</div>'+table(["When","Amount","Reason","Customer"],(st.failed.recent||[]).map(function(r){return [etTime(r.at),money(r.amount,r.currency),r.reason||"—",r.email||"—"]}),[1]);
+    h+='<div class="sub">Refunded</div>'+table(["When","Amount","Full","Customer"],(st.refunds||[]).map(function(r){return [etTime(r.at),money(r.amount,r.currency),r.full?"Yes":"Partial",r.email||"—"]}),[1])}
+  else h+=setupBox(st);
+  $("w-failed").innerHTML=h;
+
+  // Events
+  h=head("Stripe webhook events · "+RL(null),ev);
+  if(ev.status==="ok"){var es=ev.stats||{};h+='<div class="stats"><div class="stat"><div class="l">Processed</div><div class="v">'+num(es.ok)+'</div></div><div class="stat"><div class="l">Duplicates</div><div class="v">'+num(es.duplicate)+'</div></div><div class="stat"><div class="l">Rejected</div><div class="v">'+num(es.failed)+'</div></div><div class="stat"><div class="l">Last OK</div><div class="v" style="font-size:13px">'+etTime(es.lastOkAt)+'</div></div></div>';
+    h+=table(["Received","Type","Plan","Amount","Customer"],(ev.events||[]).map(function(e){return [etTime(e.at),e.type,e.plan||"—",e.amount==null?"—":money(e.amount,e.currency),e.email||"—"]}),[3]);
+    h+='<p class="sub">'+(ev.note?esc(ev.note)+" ":"")+'Live-mode events only'+(ev.testExcluded?" ("+num(ev.testExcluded)+" test events hidden)":"")+'. Logged by the Worker since v24; Stripe Dashboard › Webhooks has the full history.'+(ev.webhookSecretSet?"":" Webhook secret is not set.")+'</p>'}
+  else h+=setupBox(ev);
+  $("w-events").innerHTML=h;
+
+  // Clicks
+  h=head("Affiliate link clicks · "+RL(ck,90),ck);
+  if(ck.status==="ok"){h+='<div class="stats"><div class="stat"><div class="l">Today</div><div class="v">'+num(ck.today)+'</div></div><div class="stat"><div class="l">'+esc(SL().replace(/^./,function(c){return c.toUpperCase()}))+'</div><div class="v">'+num(ck.total)+'</div></div></div>';
+    h+=hbars((ck.byLink||[]).slice(0,10).map(function(r){return {k:r.link,v:r.count}}));
+    if(ck.byDay&&ck.total&&ck.byDay.length>1)h+=lineChart([{name:"Clicks",values:ck.byDay.map(function(d){return d.total})}],ck.byDay.map(function(d){return shortDate(d.date)}),{h:120,label:"Clicks per day"});
+    h+='<p class="sub">'+esc(ck.note||"Counts only; no cookies or personal data.")+(ck.capped?" Daily counting cap reached on at least one day.":"")+(ck.approx?" Some clicks from the start day were recorded before time-of-day tracking existed and are left out.":"")+' Your own browser and bots are not counted.</p>'}
+  else h+=setupBox(ck);
+  $("w-clicks").innerHTML=h;
+
+  // Retargeting
+  var rt=rtg;
+  h=head("Retargeting",rt,(rt.sample?'<span class="tag">Sample / local data</span>':""));
+  if(rt.status==="ok"){
+    var nv=rt.newVsReturning||{},td=nv.today||{},rg=nv.range||{},wa=rt.warmAudience||{},px=rt.pixels||{};
+    h+='<div class="stats"><div class="stat"><div class="l">Warm audience (30 days)</div><div class="v">'+num(wa.size)+'</div></div><div class="stat"><div class="l">Returning today</div><div class="v">'+num(td.returning)+'</div></div><div class="stat"><div class="l">New today</div><div class="v">'+num(td.new)+'</div></div><div class="stat"><div class="l">Returning share today</div><div class="v">'+pct(td.returningShare)+'</div></div><div class="stat"><div class="l">Returning '+esc(SL())+'</div><div class="v">'+num(rg.returning)+'</div></div><div class="stat"><div class="l">New '+esc(SL())+'</div><div class="v">'+num(rg.new)+'</div></div></div>';
+    h+='<p class="sub">'+esc(wa.definition||"")+(wa.withConsentCookie!=null?" Cookie-based: "+num(wa.withConsentCookie)+". Cookieless estimate: "+num(wa.cookielessEstimate)+"." : "")+'</p>';
+    h+='<div class="two"><div><div class="sub">Top pages returning visitors revisit</div>'+table(["Page","Views"],(rt.topReturnPages||[]).map(function(r){return [r.key,num(r.count)]}),[1])+'</div><div><div class="sub">Top affiliate clicks by returning visitors</div>'+table(["Partner","Clicks"],(rt.topReturnClicks||[]).map(function(r){return [r.key,num(r.count)]}),[1])+'</div></div>';
+    var mix=rt.identityMix||{};
+    h+='<p class="sub">Identity mix in this range: '+num(mix.cookie)+" with the analytics cookie, "+num(mix.fingerprint)+" cookieless fingerprint. "+esc(rt.note||"")+'</p>';
+    h+='<div class="pix"><div class="ch"><h2>Pixel placeholders (off by default)</h2>'+(px.liveOnSite?pill("error").replace(">Error<",">Live on site<"):pill("ok").replace(">Live<",">Off on the public site<"))+'</div>';
+    h+='<form id="pixelForm"><div class="row"><div><label class="f">Meta Pixel ID</label><input type="text" name="metaId" inputmode="numeric" autocomplete="off" placeholder="Not set — pixels will not load" value="'+esc((px.meta&&px.meta.pixelId)||"")+'"><label class="tg"><input type="checkbox" name="metaOn"'+(px.meta&&px.meta.enabled?" checked":"")+'> Enable Meta Pixel</label></div>';
+    h+='<div><label class="f">TikTok Pixel ID</label><input type="text" name="tiktokId" autocomplete="off" placeholder="Starts with C — leave blank to keep off" value="'+esc((px.tiktok&&px.tiktok.pixelId)||"")+'"><label class="tg"><input type="checkbox" name="tiktokOn"'+(px.tiktok&&px.tiktok.enabled?" checked":"")+'> Enable TikTok Pixel</label></div></div>';
+    h+='<p class="hint">'+esc(px.note||"No pixel scripts load until an ID is saved, this toggle is on, and the visitor consents to marketing. Global Privacy Control is treated as opt-out. Update the privacy and cookie policies before enabling.")+'</p>';
+    h+='<p style="margin:10px 0 0"><button type="submit">Save pixel settings</button></p></form></div>';
+  } else h+=setupBox(rt);
+  $("w-retarget").innerHTML=h;
+
+  // Plus
+  h=head("Plus members · right now",en);
+  if(en.status==="ok"){var c2=en.counts;h+='<div class="stats"><div class="stat"><div class="l">Active</div><div class="v">'+num(c2.active)+'</div></div><div class="stat"><div class="l">Monthly</div><div class="v">'+num(c2.monthly)+'</div></div><div class="stat"><div class="l">Yearly</div><div class="v">'+num(c2.yearly)+'</div></div><div class="stat"><div class="l">1-Year Pass</div><div class="v">'+num(c2.pass)+'</div></div><div class="stat"><div class="l">Cancelling, still active</div><div class="v">'+num(c2.canceledButActive)+'</div></div><div class="stat"><div class="l">Expired</div><div class="v">'+num(c2.expired)+'</div></div><div class="stat"><div class="l">All records</div><div class="v">'+num(c2.total)+'</div></div><div class="stat"><div class="l">Changed since start</div><div class="v">'+num(c2.changedSinceStart)+'</div></div></div><p class="sub">Current state from the unlock database (not limited by the start date). No emails are shown.</p>'}
+  else h+=setupBox(en);
+  $("w-plus").innerHTML=h;
+  decorate(j);
+}
+
+function renderStatic(){
+  $("w-todo").innerHTML=head("Old setup checklist (written at v34, may be out of date)")+'<details><summary class="sub">Show the old checklist</summary><ul class="todo"><li>Update the privacy and cookie policies before enabling Meta or TikTok pixels (wording is in the v34 notes).</li><li>Add Balance Read and Invoices Read to the Stripe restricted key.</li><li>Optional: connect Search Console with a service account (GSC_SERVICE_ACCOUNT_JSON).</li><li>Optional: to keep your own visits out of Cloudflare Web Analytics, switch it to manual setup (see the v25 notes).</li><li>Confirm AdSense payment info; wait for the review decision.</li><li>Novo approval, then add it as the Stripe payout bank. Change the Novo password.</li><li>Add the logo and a support email in Stripe settings.</li><li>Turn on Google Pay and Afterpay in Stripe if wanted (Klarna is on).</li><li>Pick launch posts (no Reddit).</li><li>Decide whether the pricing page should be indexed.</li></ul></details>';
+  $("w-links").innerHTML=head("Dashboards")+'<div class="links">'+[["Stripe","https://dashboard.stripe.com"],["Stripe webhooks","https://dashboard.stripe.com/webhooks"],["Cloudflare Pages","https://dash.cloudflare.com/pages/view/skillreceipt"],["Cloudflare Web Analytics","https://dash.cloudflare.com/web-analytics"],["Zero Trust","https://one.dash.cloudflare.com/"],["AdSense","https://adsense.google.com"],["Search Console","https://search.google.com/search-console?resource_id=sc-domain:skillreceipt.com"],["Novo","https://www.novo.co"],["Live site","https://skillreceipt.com"],["Health","/api/health"]].map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+'</a>'}).join("")+'</div>';
+}
+
+function setLive(state,txt){$("dot").className="dot "+(state==="ok"?"on":state==="err"?"err":"");$("liveTxt").textContent=txt}
+function banner(html,bad){var b=$("banner");b.innerHTML=html;b.className="banner show"+(bad?" bad":"")}
+async function load(){
+  if(busy)return;busy=true;
+  try{
+    var r=await fetch("/api/admin/summary"+rangeQS(),{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+    if(r.status===401||r.status===403){var e=await r.json().catch(function(){return {}});setLive("err","Not signed in");banner("<b>Access required.</b> "+esc(e.error||"Sign in through Cloudflare Access.")+' <a href="/admin">Reload to sign in</a>.',true);return}
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    var j=await r.json();LASTJ=j;var _pj=await Promise.all([fetchV2(),fetchJV()]);V2=_pj[0];JV=_pj[1];last=Date.now();$("banner").className="banner";RANGE=j.range||null;renderRange(j);render(j);
+    $("asOf").textContent="Page data "+asOfTxt(j.generatedAt)+" · each card shows its own time";if(DR&&(DET[DR.kind]||JVK[DR.kind]))paintDrill();$("who").textContent=j.admin?("Signed in: "+j.admin):"";$("updated").textContent="Updated "+etTime(last,false);setLive("ok","Live");
+  }catch(err){setLive("err","Offline, retrying");banner("Could not reach the admin API ("+esc(err.message)+"). Showing the last data"+(last?" from "+etTime(last,false):"")+".",true)}
+  finally{busy=false}
+}
+function renderRange(j){var r=j.range;if(!r)return;var src={default:"(default start)",custom:"(your date filter)",env:"(set by ANALYTICS_START)",admin:"(set in admin"+(r.setAt?" "+etTime(r.setAt):"")+")"}[r.source]||"";
+  $("fromTxt").textContent=new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(r.startMs))+" ET";
+  $("fromSrc").textContent=src+(MODE==="all"?" · showing all time":"");
+  $("useDefault").disabled=r.source!=="admin";$("internalTg").checked=j.internal!=="0";}
+async function post(path,body){var r=await fetch(path,{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||("HTTP "+r.status));return j}
+async function setRange(body,msg){try{await post("/api/admin/config",body);banner(esc(msg),false);setTimeout(function(){$("banner").className="banner"},4000);await load()}catch(e){banner("Could not change the start date: "+esc(e.message),true)}}
+$("resetNow").addEventListener("click",function(){if(confirm("Start counting from right now? Older data stays available under All time."))setRange({action:"reset_now"},"Counting now starts from this moment.")});
+$("setStart").addEventListener("click",function(){var v=$("startInput").value;if(!v){banner("Pick a date and time first (Eastern Time).",true);return}setRange({action:"set",start:v},"Start date updated.")});
+$("useDefault").addEventListener("click",function(){setRange({action:"default"},"Back to the default start date.")});
+$("internalTg").addEventListener("change",async function(){var on=this.checked;try{await post("/api/admin/internal",{exclude:on});banner(on?"This browser is excluded from visit and click counts.":"This browser now counts like a normal visitor.",false);setTimeout(function(){$("banner").className="banner"},4000)}catch(e){this.checked=!on;banner("Could not change this setting: "+esc(e.message),true)}});
+function schedule(){clearInterval(timer);if($("auto").checked)timer=setInterval(function(){if(!document.hidden)load()},REFRESH)}
+$("refresh").addEventListener("click",load);$("auto").addEventListener("change",schedule);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("auto").checked&&(!last||Date.now()-last>REFRESH))load()});
+document.addEventListener("submit",async function(ev){var f=ev.target;if(!f||f.id!=="pixelForm")return;ev.preventDefault();try{await post("/api/admin/pixels",{meta:{enabled:!!f.metaOn.checked,pixelId:f.metaId.value.trim()},tiktok:{enabled:!!f.tiktokOn.checked,pixelId:f.tiktokId.value.trim()}});banner("Pixel settings saved. Nothing loads on the public site unless an ID is enabled and the visitor consents to marketing.",false);setTimeout(function(){$("banner").className="banner"},5000);await load()}catch(e){banner("Could not save pixel settings: "+esc(e.message),true)}});
+/* ===== v52 additions: plain-English labels, click-through details, filters, "as of" times ===== */
+var GL={
+kpi_visits:{t:"Visits (people who accepted analytics)",what:"Browsing sessions counted by Cloudflare Web Analytics. One person can make several visits.",from:"Cloudflare Web Analytics (bots filtered by Cloudflare).",win:"The date range you picked. 'Today' is the Eastern day; the daily bars are UTC days (a UTC day ends at 7 PM ET in winter).",watch:"It only counts visitors who accepted Analytics in the cookie banner, so it reads lower than real traffic. Unique visitors is the fuller count."},
+kpi_uniq_today:{t:"Unique visitors today",what:"Different browsers that loaded at least one page today.",from:"SkillReceipt's own visit counter (database). Bots, scripts and the admin's own browser are skipped.",win:"Today, Eastern Time.",watch:"A visitor is a browser, not a person: a phone and a laptop count twice. Someone who accepts cookies partway through a day can count twice that day. Your own test devices count unless 'Exclude this browser' was on there."},
+kpi_uniq7:{t:"Unique visitors, last 7 days",what:"Distinct browsers seen in the last 7 Eastern days. This is not the sum of the daily numbers, because a returning browser is counted once.",from:"SkillReceipt's own visit counter (database).",win:"Always the trailing 7 Eastern days, whatever date range is picked.",watch:"Same limits as 'Unique visitors today'."},
+kpi_uniq30:{t:"Unique visitors, last 30 days",what:"Distinct browsers seen in the last 30 Eastern days.",from:"SkillReceipt's own visit counter (database).",win:"Always the trailing 30 Eastern days, whatever date range is picked.",watch:"Same limits as 'Unique visitors today'."},
+kpi_signups:{t:"New accounts",what:"People who confirmed their email by opening the sign-in link, so an account exists.",from:"Accounts database (users).",win:"The date range you picked, Eastern Time.",watch:"Test and internal accounts are hidden unless you untick the filter. People who asked for a link but never opened it are not counted. Where a sign-up came from (ad, search, social) is not stored; only member referrals are."},
+kpi_alerts:{t:"Job-alert subscribers",what:"Members who confirmed the double opt-in and are not on the do-not-email list.",from:"Accounts database (alert_subscriptions, email_suppressions).",win:"Right now. Not affected by the date range.",watch:"'Waiting' people clicked sign-up but have not confirmed, so they get nothing yet."},
+kpi_rev:{t:"Revenue (net of refunds)",what:"Money from successful card charges minus refunds.",from:"Stripe charges, live mode only.",win:"The date range you picked; days are Eastern Time.",watch:"Before Stripe fees. Includes one-time 1-Year Pass payments. Test and internal customers are hidden by default. Stripe is read 300 items at a time, so a note appears if a long range was cut off."},
+kpi_rev_today:{t:"Revenue today",what:"Net revenue since midnight Eastern.",from:"Stripe charges, live mode only.",win:"Today, Eastern Time (never earlier than the range start).",watch:"Same limits as Revenue."},
+kpi_mrr:{t:"Monthly recurring revenue (new in range)",what:"Monthly value of Plus subscriptions that started in the range and are still active. Yearly plans are divided by 12.",from:"Stripe subscriptions.",win:"Subscriptions started in the date range. The line under the number is every active subscription right now.",watch:"1-Year Pass is a one-time payment, so it is not here. Trials are not counted. It is not the same as cash received."},
+kpi_newsubs:{t:"New Plus subscriptions",what:"Monthly or yearly subscriptions that started in the range.",from:"Stripe subscriptions; 'members right now' comes from the unlock database.",win:"The date range you picked.",watch:"Does not count 1-Year Pass buyers (one-time payment) or abandoned first payments."},
+kpi_conv:{t:"Checkout conversion",what:"Of the checkout pages opened, how many ended in a payment.",from:"Stripe Checkout sessions.",win:"Sessions created in the date range.",watch:"A checkout still open counts as not completed, so a very recent range reads low. Anyone who opens the checkout page counts, including curious visitors."},
+kpi_emails:{t:"Emails sent today (UTC day)",what:"All SkillReceipt email logged today (sign-in links, confirmations, job alerts) against the safety ceiling.",from:"Email log (database). 'Sent' means Resend accepted it, not that it was delivered.",win:"The UTC day, which resets at 7 PM ET in winter (8 PM in summer).",watch:"Includes test emails, because Resend's limit applies to every message. The ceiling is 90 so the free 100-a-day limit is never hit."},
+"w-traffic":{t:"Traffic (Cloudflare)",what:"Visits and page views from Cloudflare Web Analytics, plus top pages, countries, sources and devices.",from:"Cloudflare Web Analytics.",win:"The date range you picked. Daily bars are UTC days.",watch:"Only visitors who accepted Analytics are counted, so it is lower than the unique-visitor numbers."},
+"w-health":{t:"Site health",what:"Whether key pages load and which settings are switched on.",from:"A live check from the server, run at most every 30 seconds.",win:"Right now.",watch:"'Set' means a value exists, not that it is correct."},
+"w-retarget":{t:"Returning visitors",what:"How many visitors are new versus coming back, and which pages and partner links returning visitors use.",from:"SkillReceipt's own visit counter (database).",win:"The date range you picked; the warm audience is always the last 30 days.",watch:"A new browser, a cleared cookie or a different network looks like a new person. Shared networks can merge people."},
+"w-sources":{t:"Where visits came from",what:"Which sites and tagged links sent visitors.",from:"First page of each browser session, stored as daily totals (database).",win:"Last 7 days here; the detail view follows your date range.",watch:"'Direct or hidden' is people with no referrer, including apps and privacy tools. Only visits with a tag or referrer host are broken out."},
+"w-revenue":{t:"Revenue",what:"Net revenue by day, the refunded amount and the Stripe balance.",from:"Stripe.",win:"The date range you picked; days are Eastern Time.",watch:"Before Stripe fees. Test and internal customers hidden by default."},
+"w-subs":{t:"Plus subscriptions (Stripe)",what:"Subscriptions that started in the range, how many are still active, past due or cancelled.",from:"Stripe subscriptions.",win:"Subscriptions started in the date range.",watch:"'Cancelled' counts cancellations in the range even for subscriptions that began earlier."},
+"w-funnel":{t:"Checkout funnel",what:"Checkout pages opened, completed, still open and expired, by plan.",from:"Stripe Checkout sessions.",win:"Sessions created in the date range.",watch:"See Checkout conversion."},
+"w-search":{t:"Google search",what:"Clicks, impressions and click rate from Google, plus top searches and pages.",from:"Google Search Console.",win:"The date range you picked, in whole days.",watch:"Google runs 2 to 3 days behind and reports days in Pacific Time. Google no longer reports how many sitemap pages are indexed, so that number is not shown."},
+"w-checkouts":{t:"Recent checkouts",what:"The newest checkout pages opened and what happened.",from:"Stripe Checkout sessions.",win:"The date range you picked.",watch:"Emails are masked."},
+"w-recentsubs":{t:"Recent subscriptions",what:"The newest Plus subscriptions.",from:"Stripe subscriptions.",win:"The date range you picked.",watch:"Emails are masked."},
+"w-renewals":{t:"Upcoming renewals",what:"Active subscriptions that renew or end in the next 30 days.",from:"Stripe subscriptions.",win:"Next 30 days, whatever date range is picked.",watch:"Test and internal customers are hidden by default."},
+"w-failed":{t:"Failed payments and refunds",what:"Charges that failed and money refunded.",from:"Stripe charges.",win:"The date range you picked.",watch:"A failed charge is one try; a customer may succeed on the next try."},
+"w-events":{t:"Stripe webhook log",what:"Messages Stripe sent the website (payments, cancellations) and whether the site accepted them.",from:"A log the website keeps (last 100 events).",win:"The date range you picked.",watch:"Stripe's own dashboard has the full history."},
+"w-clicks":{t:"Affiliate link clicks",what:"Clicks on partner links such as Coursera or Amazon.",from:"SkillReceipt's click counter (database).",win:"The date range you picked; days are Eastern Time.",watch:"Counts only. Bots and your own browser are skipped. A daily limit of 800 stops the count if it is ever hit."},
+"w-plus":{t:"Plus members right now",what:"Current paid members by plan.",from:"The unlock database (written when Stripe tells the site about a payment).",win:"Right now. Not affected by the date range.",watch:"Test and internal accounts are hidden by default. Free time earned through referrals is tracked separately."},
+"w-signups":{t:"New accounts",what:"Accounts created in the range, by day, with the latest sign-ups.",from:"Accounts database (users).",win:"The date range you picked, Eastern Time.",watch:"See New accounts."},
+"w-alerts":{t:"Job-alert subscribers",what:"Who gets job alerts, daily or weekly, and when the sender last checked.",from:"Accounts database (alert_subscriptions) and the do-not-email list.",win:"Right now.",watch:"'Sender last looked' is the newest check on any active subscriber. Subscribers are checked every 20 hours (daily) or about 6.5 days (weekly), so it can be many hours old and still be fine."},
+"w-emails":{t:"Email log and sending budget",what:"Every email the site and the alert sender recorded, and how much of today's and this month's sending limit is used.",from:"Email log (database).",win:"The UTC day for the budget; the date range for the list.",watch:"'Sent' means Resend accepted it. A bounce or complaint is only visible through Check delivery. A rejected batch is logged as 'sender_error' without a reason."},
+"w-referrals":{t:"Referrals",what:"People who signed up through a member's referral link, and rewards earned.",from:"Accounts database (referrals tables).",win:"The date range you picked; totals are all time.",watch:"Shows 'not enabled' until referrals are switched on."},
+"w-todo":{t:"Old setup checklist",what:"A list written when v34 was built.",from:"Typed into this page by hand.",win:"Out of date.",watch:"It does not update. Treat it as history."}
+};
+var DRILL={kpi_visits:"traffic","w-traffic":"traffic",kpi_uniq_today:"uniq",kpi_uniq7:"uniq",kpi_uniq30:"uniq","w-retarget":"uniq",kpi_rev:"revenue",kpi_rev_today:"revenue","w-revenue":"revenue",kpi_mrr:"subs",kpi_newsubs:"subs","w-subs":"subs","w-recentsubs":"subs","w-renewals":"subs",kpi_conv:"funnel","w-funnel":"funnel","w-checkouts":"funnel","w-search":"search","w-clicks":"clicks","w-plus":"plus","w-events":"events","w-failed":"failed","w-health":"health","w-sources":"sources",kpi_signups:"signups","w-signups":"signups",kpi_alerts:"alerts","w-alerts":"alerts",kpi_emails:"emails","w-emails":"emails","w-referrals":"referrals"};
+var CARD_SEC={"w-traffic":"traffic","w-health":"health","w-revenue":"stripe","w-subs":"stripe","w-funnel":"stripe","w-search":"search","w-checkouts":"stripe","w-recentsubs":"stripe","w-renewals":"stripe","w-failed":"stripe","w-events":"events","w-clicks":"clicks","w-retarget":"retargeting","w-plus":"entitlements","w-sources":"","w-signups":"@v2","w-alerts":"@v2","w-emails":"@v2","w-referrals":"@v2"};
+var PRESET="since", HIDE_TEST=true, CUSTOM_FROM="", LASTJ=null, V2=null, DR=null;
+function etDateStr(ms){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms))}
+function presetLabel(){return PRESET==="today"?"today":PRESET==="7d"?"last 7 days":PRESET==="30d"?"last 30 days":PRESET==="custom"?"since "+CUSTOM_FROM:PRESET==="all"?"all time":"since start"}
+function rangeQS(extra){var now=Date.now(),p=[];
+  if(PRESET==="all")p.push("range=all");else if(PRESET==="today")p.push("from="+etDateStr(now));else if(PRESET==="7d")p.push("from="+etDateStr(now-6*864e5));else if(PRESET==="30d")p.push("from="+etDateStr(now-29*864e5));else if(PRESET==="custom"&&/^\d{4}-\d{2}-\d{2}$/.test(CUSTOM_FROM))p.push("from="+CUSTOM_FROM);
+  if(!HIDE_TEST)p.push("test=include");(extra||[]).forEach(function(x){p.push(x)});return p.length?"?"+p.join("&"):""}
+function rangeDays(){var now=Date.now();if(PRESET==="today")return 1;if(PRESET==="7d")return 7;if(PRESET==="30d")return 30;if(PRESET==="all")return 90;var s=(PRESET==="custom"&&CUSTOM_FROM)?Date.parse(CUSTOM_FROM+"T12:00:00Z"):(RANGE?RANGE.startMs:now-7*864e5);return Math.max(1,Math.min(90,Math.ceil((now-s)/864e5)+1))}
+async function fetchJson(path){var r=await fetch(path,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});var j=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(j.error||("HTTP "+r.status));return j}
+async function fetchV2(){try{return await fetchJson("/api/admin/v2/overview"+rangeQS())}catch(e){return {status:"error",error:e.message}}}
+function asOfTxt(iso){var t=iso?Date.parse(iso):NaN;return isNaN(t)?"":"as of "+etTime(t,false)}
+function kpi(key,label,value,detail,na){return '<div class="kpi click" data-drill="'+esc(key)+'" tabindex="0" role="button"><div class="l">'+esc(label)+' <button class="info" type="button" data-info="'+esc(key)+'" aria-label="What is this number?">i</button></div><div class="v'+(na?' na':'')+'">'+esc(value)+'</div><div class="d">'+esc(detail||"")+'</div></div>'}
+function kpiHtml(j){var st=j.stripe||{},tr=j.traffic||{},en=j.entitlements||{},vis=j.visitors||{},cur=st.currency||"usd",k='',L=SL();
+  var na=function(s){return s==="needs_setup"?"Needs setup":s==="needs_permission"?"Needs permission":"Unavailable"};
+  k+=tr.status==="ok"?kpi("kpi_visits",GL.kpi_visits.t+" "+L,num(tr.total.visits),num(tr.total.pageviews)+" page views · today "+num(tr.today.visits)):kpi("kpi_visits",GL.kpi_visits.t,na(tr.status),"Cloudflare Web Analytics",true);
+  if(vis.status==="ok"){k+=kpi("kpi_uniq_today",GL.kpi_uniq_today.t,num(vis.today.uniques),num(vis.today.new)+" new, "+num(vis.today.returning)+" returning · "+num(vis.today.pageviews)+" page views");k+=kpi("kpi_uniq7",GL.kpi_uniq7.t,num(vis.d7.uniques),"Distinct browsers, Eastern Time");k+=kpi("kpi_uniq30",GL.kpi_uniq30.t,num(vis.d30.uniques),"Distinct browsers, Eastern Time")}
+  else{k+=kpi("kpi_uniq_today",GL.kpi_uniq_today.t,"Unavailable","First-party counter",true)+kpi("kpi_uniq7",GL.kpi_uniq7.t,"—","",true)+kpi("kpi_uniq30",GL.kpi_uniq30.t,"—","",true)}
+  var s2=V2&&V2.signups,a2=V2&&V2.alerts,e2=V2&&V2.emails;
+  k+=s2&&s2.status==="ok"?kpi("kpi_signups",GL.kpi_signups.t+" "+L,num(s2.total),num(s2.today)+" today"+(s2.testHidden?" · "+s2.testHidden+" test hidden":"")):kpi("kpi_signups",GL.kpi_signups.t,V2?(V2.status==="needs_setup"?"Needs setup":"Unavailable"):"…","Accounts database",true);
+  k+=a2&&a2.status==="ok"?kpi("kpi_alerts",GL.kpi_alerts.t,num(a2.counts.active),num(a2.counts.pending)+" waiting to confirm · "+num(a2.counts.blocked)+" blocked"):kpi("kpi_alerts",GL.kpi_alerts.t,V2?"Unavailable":"…","Accounts database",true);
+  if(st.status==="ok"){k+=kpi("kpi_rev",GL.kpi_rev.t+" "+L,money(st.revenue.total,cur),num(st.revenue.paidCount)+(st.revenue.paidCount===1?" payment":" payments")+(st.internalExcluded?" · "+st.internalExcluded+" test hidden":""));k+=kpi("kpi_rev_today",GL.kpi_rev_today.t,money(st.revenue.today,cur),"Eastern Time day");k+=kpi("kpi_mrr",MODE==="all"?"Monthly recurring revenue":GL.kpi_mrr.t,money(st.subscriptions.mrr,cur),"All active now: "+money(st.subscriptions.allActive.mrr,cur)+"/mo")}
+  else{var t=na(st.status);k+=kpi("kpi_rev",GL.kpi_rev.t,t,"Stripe",true)+kpi("kpi_rev_today",GL.kpi_rev_today.t,t,"Stripe",true)+kpi("kpi_mrr",GL.kpi_mrr.t,t,"Stripe",true)}
+  k+=st.status==="ok"?kpi("kpi_newsubs",GL.kpi_newsubs.t,num(st.subscriptions.started),(en.status==="ok"?"Plus members right now: "+num(en.counts.active):"")+" · "+L):kpi("kpi_newsubs",GL.kpi_newsubs.t,"Unavailable","Stripe",true);
+  k+=st.status==="ok"?kpi("kpi_conv",GL.kpi_conv.t,pct(st.funnel.conversion),num(st.funnel.completed)+" of "+num(st.funnel.opened)+" checkouts "+L):kpi("kpi_conv",GL.kpi_conv.t,"Unavailable","Stripe",true);
+  k+=e2&&e2.status==="ok"&&e2.budget&&e2.budget.status==="ok"?kpi("kpi_emails",GL.kpi_emails.t,num(e2.budget.sentToday)+" of "+e2.budget.dailyCeiling,num(e2.budget.sentThisMonth)+" this month of "+num(e2.budget.monthlyCeiling)+" · "+num(e2.budget.errorsToday||0)+" errors today"):kpi("kpi_emails",GL.kpi_emails.t,V2?"Unavailable":"…","Email log",true);
+  return k}
+function membersCards(){var v=V2||{};
+  var bad=function(id,t,msg){$(id).innerHTML=head(t)+'<div class="setup"><b>'+esc(msg)+'</b></div>'};
+  if(!V2){["w-signups","w-alerts","w-emails","w-referrals"].forEach(function(id){$(id).innerHTML=head("Loading…")});return}
+  if(v.status==="needs_setup"||v.status==="error"){var m=v.status==="needs_setup"?"The accounts database is not connected to this page yet.":"Could not load: "+(v.error||"unknown error");["w-signups","w-alerts","w-emails","w-referrals"].forEach(function(id){bad(id,GL[id].t,m)});return}
+  var s=v.signups||{},h=head(GL["w-signups"].t+" · "+SL());
+  if(s.status==="ok"){h+='<div class="stats"><div class="stat"><div class="l">In range</div><div class="v">'+num(s.total)+'</div></div><div class="stat"><div class="l">Today</div><div class="v">'+num(s.today)+'</div></div><div class="stat"><div class="l">Alerts on</div><div class="v">'+num(s.withAlerts)+'</div></div><div class="stat"><div class="l">Came via a referral</div><div class="v">'+num(s.referred)+'</div></div></div>';
+    if((s.byDay||[]).length>1)h+=lineChart([{name:"New accounts",values:s.byDay.map(function(d){return d.n})}],s.byDay.map(function(d){return shortDate(d.date)}),{h:110,label:"New accounts per day"});
+    h+=table(["Created","Account","Age","Alerts","Via referral"],(s.recent||[]).map(function(r){return [etTime(r.createdAt),r.email,r.ageBand||"—",r.alerts==="confirmed"?"On":r.alerts==="pending"?"Waiting":"Off",r.referredBy||"—"]}));
+    h+='<p class="sub">'+(s.testHidden?num(s.testHidden)+' test or internal account'+(s.testHidden===1?'':'s')+' hidden. ':'')+'Click anything here for the full list.</p>'}else h+='<div class="setup"><b>'+esc(s.error||"Not available")+'</b></div>';
+  $("w-signups").innerHTML=h;
+  var a=v.alerts||{};h=head(GL["w-alerts"].t+" · right now");
+  if(a.status==="ok"){var c=a.counts,age=a.lastCheckedAt?Date.now()-a.lastCheckedAt:null;
+    h+='<div class="stats"><div class="stat"><div class="l">Active</div><div class="v">'+num(c.active)+'</div></div><div class="stat"><div class="l">Waiting to confirm</div><div class="v">'+num(c.pending)+'</div></div><div class="stat"><div class="l">Blocked</div><div class="v">'+num(c.blocked)+'</div></div><div class="stat"><div class="l">Daily / weekly</div><div class="v">'+num(c.daily)+' / '+num(c.weekly)+'</div></div></div>';
+    h+='<p class="sub">Sender last looked at a subscriber: <b>'+(a.lastCheckedAt?etTime(a.lastCheckedAt):"never")+'</b>'+(age!=null&&age>26*36e5?' <span class="pill warn">more than 26 hours ago, worth a look</span>':'')+'. Last email sent to a subscriber: '+(a.lastSentAt?etTime(a.lastSentAt):"none yet")+'.</p>';
+    h+='<p class="sub">'+(a.testHidden?num(a.testHidden)+' test or internal subscriber'+(a.testHidden===1?'':'s')+' hidden. ':'')+'Click for the subscriber list.</p>'}else h+='<div class="setup"><b>'+esc(a.error||"Not available")+'</b></div>';
+  $("w-alerts").innerHTML=h;
+  var e=v.emails||{},b=e.budget||{};h=head(GL["w-emails"].t+" · "+SL());
+  if(e.status==="ok"&&b.status==="ok"){
+    h+=hbars([{k:"Today (UTC day) of "+b.dailyCeiling,v:b.sentToday},{k:"This month of "+num(b.monthlyCeiling),v:b.sentThisMonth}]);
+    h+='<div class="stats"><div class="stat"><div class="l">Sent in range</div><div class="v">'+num(e.sent)+'</div></div><div class="stat"><div class="l">Errors in range</div><div class="v">'+num(e.errors)+'</div></div><div class="stat"><div class="l">Errors today</div><div class="v">'+num(b.errorsToday||0)+'</div></div></div>';
+    h+=table(["Kind","Sent","Errors"],(e.byKind||[]).map(function(r){return [KIND[r.kind]||r.kind,num(r.sent),num(r.error)]}),[1,2]);
+    h+='<p class="sub">The daily count resets at '+etTime(b.resetsAt)+' (midnight UTC). "Sent" means Resend accepted it. Click for each message.</p>'}else h+='<div class="setup"><b>'+esc(e.error||"Not available")+'</b></div>';
+  $("w-emails").innerHTML=h;
+  var r=v.referrals||{};h=head(GL["w-referrals"].t+" · "+SL());
+  if(r.status==="ok"){h+='<div class="stats"><div class="stat"><div class="l">Verified, in range</div><div class="v">'+num(r.inRange.verified)+'</div></div><div class="stat"><div class="l">Verified, all time</div><div class="v">'+num(r.allTime.verified)+'</div></div><div class="stat"><div class="l">Counted as paid</div><div class="v">'+num(r.allTime.paidCounted)+'</div></div><div class="stat"><div class="l">Waiting for your review</div><div class="v">'+num(r.allTime.pendingReview)+'</div></div></div>';
+    h+=table(["Referrer","Code","Verified","Paid"],(r.referrers||[]).slice(0,5).map(function(x){return [x.email,x.code,num(x.verified),num(x.paid)]}),[2,3])}
+  else h+='<div class="empty">'+esc(r.note||"Not available")+'</div>';
+  $("w-referrals").innerHTML=h}
+var KIND={signin:"Sign-in link",signup:"Sign-up link",alerts_confirm:"Alert confirmation",alert_digest:"Job-alert digest",reminder:"Reminder",followup:"Follow-up",account_notice:"Account notice",sender_error:"Sender error (batch rejected)"};
+function decorate(j){
+  Object.keys(CARD_SEC).forEach(function(id){var c=$(id);if(!c||!GL[id])return;var ch=c.querySelector(".ch");if(!ch)return;if(ch.querySelector(".info"))return;
+    var sec=CARD_SEC[id],iso=null;if(sec==="@v2")iso=V2&&V2.asOf;else if(sec==="@jv")iso=JV&&JV.asOf;else if(sec)iso=(j[sec]&&j[sec].cachedAt)||j.generatedAt;else iso=j.generatedAt;
+    var right=ch.lastElementChild;var a=asOfTxt(iso);
+    var html='<span class="asof">'+esc(a)+'</span> <button class="info" type="button" data-info="'+id+'" aria-label="What is this?">i</button> ';
+    if(DRILL[id])html+='<button class="more" type="button" data-drill="'+id+'">Details ›</button> ';
+    if(right&&right.tagName==="SPAN")right.insertAdjacentHTML("afterbegin",html);else ch.insertAdjacentHTML("beforeend",'<span>'+html+'</span>');
+    if(DRILL[id])c.querySelectorAll(".stat").forEach(function(s){s.classList.add("click");s.setAttribute("data-drill",id)})});
+  var td=$("w-todo");if(td&&!td.querySelector(".info")){var ch2=td.querySelector(".ch");if(ch2)ch2.insertAdjacentHTML("beforeend",'<span><button class="info" type="button" data-info="w-todo">i</button></span>')}}
+/* ---- pop-over explainer ---- */
+function popFor(key,btn){var g=GL[key];if(!g)return;var p=$("pop");p.innerHTML='<b>'+esc(g.t)+'</b><p>'+esc(g.what)+'</p><p><span>Comes from</span> '+esc(g.from)+'</p><p><span>Time window</span> '+esc(g.win)+'</p><p class="w"><span>Watch out</span> '+esc(g.watch)+'</p>'+(DRILL[key]?'<p><button type="button" data-drill="'+esc(key)+'">Open details ›</button></p>':'');
+  p.className="pop show";var r=btn.getBoundingClientRect(),pw=Math.min(340,window.innerWidth-24);p.style.width=pw+"px";var left=Math.max(12,Math.min(window.innerWidth-pw-12,r.left));p.style.left=left+"px";var top=r.bottom+8+window.scrollY;p.style.top=top+"px"}
+function closePop(){var p=$("pop");if(p)p.className="pop"}
+/* ---- details drawer ---- */
+function defBlock(key){var g=GL[key];if(!g)return"";return '<div class="def"><p>'+esc(g.what)+'</p><p><span>Comes from</span> '+esc(g.from)+'</p><p><span>Time window</span> '+esc(g.win)+'</p><p class="w"><span>Watch out</span> '+esc(g.watch)+'</p></div>'}
+function dayTbl(rows,cols,get,nc){return table(cols,rows.slice().reverse().map(get),nc)}
+var DET={
+ traffic:function(j){var tr=j.traffic||{};if(tr.status!=="ok")return '<div class="empty">Cloudflare data is not available right now.</div>';return '<div class="sub">Daily totals (UTC days)</div>'+dayTbl(tr.days||[],["Date (UTC)","Visits","Page views"],function(d){return [d.date,num(d.visits),num(d.pageviews)]},[1,2])+'<div class="two"><div><div class="sub">Top pages</div>'+table(["Page","Views"],(tr.paths||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'<div class="sub">Countries</div>'+table(["Country","Views"],(tr.countries||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'</div><div><div class="sub">Sources</div>'+table(["Source","Views"],(tr.referrers||[]).map(function(r){return [r.key||"Direct",num(r.pageviews)]}),[1])+'<div class="sub">Devices</div>'+table(["Device","Views"],(tr.devices||[]).map(function(r){return [r.key,num(r.pageviews)]}),[1])+'</div></div>'},
+ uniq:function(j){var v=j.visitors||{};if(v.status!=="ok")return '<div class="empty">The visitor counter is not available right now.</div>';var rg=(j.retargeting||{}).topReturnPages||[];return '<div class="sub">Per Eastern day</div>'+dayTbl(v.days||[],["Date (ET)","Unique visitors","New","Returning","Page views"],function(d){return [d.date,num(d.uniques),num(d.new),num(d.returning),num(d.pageviews)]},[1,2,3,4])+'<div class="sub">Pages returning visitors come back to</div>'+table(["Page","Views"],rg.map(function(r){return [r.key,num(r.count)]}),[1])},
+ revenue:function(j){var st=j.stripe||{};if(st.status!=="ok")return '<div class="empty">Stripe data is not available right now.</div>';var cur=st.currency||"usd";return '<div class="sub">Per Eastern day</div>'+dayTbl(st.revenue.byDay||[],["Date (ET)","Payments","Gross","Refunded","Net"],function(d){return [d.date,num(d.count),money(d.gross,cur),money(d.refunded,cur),money(d.net,cur)]},[1,2,3,4])+'<div class="sub">Refunds</div>'+table(["When","Amount","Full","Customer"],(st.refunds||[]).map(function(r){return [etTime(r.at),money(r.amount,r.currency),r.full?"Yes":"Partial",r.email||"—"]}),[1])+(st.internalExcluded?'<p class="sub">'+num(st.internalExcluded)+' test or internal rows are hidden. Untick the filter to include them.</p>':'')},
+ subs:function(j){var st=j.stripe||{};if(st.status!=="ok")return '<div class="empty">Stripe data is not available right now.</div>';return '<div class="sub">Newest subscriptions</div>'+table(["Created","Plan","Status","Renews / ends","Customer"],(st.recentSubs||[]).map(function(r){return [etTime(r.created),PLAN[r.plan]||r.plan,r.status+(r.cancelAtPeriodEnd?" (cancels at end)":""),r.periodEnd?etDay(r.periodEnd):"—",r.email||"—"]}))+'<div class="sub">Renewing in the next 30 days</div>'+table(["Date","Plan","Per month","Will renew","Customer"],(st.renewals||[]).map(function(r){return [etDay(r.at),PLAN[r.plan]||r.plan,money(r.amountMonthly,st.currency),r.cancelAtPeriodEnd?"No, cancels":"Yes",r.email||"—"]}),[2])},
+ funnel:function(j){var st=j.stripe||{};if(st.status!=="ok")return '<div class="empty">Stripe data is not available right now.</div>';var f=st.funnel;return table(["Plan","Opened","Completed","Conversion"],Object.keys(f.byPlan||{}).map(function(p){var b=f.byPlan[p];return [PLAN[p]||p,num(b.opened),num(b.completed),pct(b.opened?b.completed/b.opened:null)]}),[1,2,3])+'<div class="sub">Newest checkouts</div>'+table(["Created","Plan","Amount","Status","Payment","Customer"],(st.recentCheckouts||[]).map(function(r){return [etTime(r.created),PLAN[r.plan]||r.plan,money(r.amount,r.currency),r.status,r.paymentStatus,r.email||"—"]}),[2])},
+ search:function(j){var se=j.search||{};if(se.status!=="ok")return '<div class="empty">Search Console is not connected or not available right now.</div>';return '<div class="sub">Top searches</div>'+table(["Query","Clicks","Impr.","Avg. position"],(se.queries||[]).map(function(r){return [r.key,num(r.clicks),num(r.impressions),r.position?r.position.toFixed(1):"—"]}),[1,2,3])+'<div class="sub">Top pages</div>'+table(["Page","Clicks","Impr."],(se.pages||[]).map(function(r){return [String(r.key).replace("https://skillreceipt.com",""),num(r.clicks),num(r.impressions)]}),[1,2])+'<div class="sub">Sitemaps (Google no longer reports an indexed count here)</div>'+table(["Sitemap","URLs submitted","Errors"],(se.sitemaps||[]).map(function(m){return [String(m.path).replace("https://skillreceipt.com",""),num(m.submitted),num(m.errors)]}),[1,2])+'<p class="sub"><a href="https://search.google.com/search-console/index?resource_id=sc-domain:skillreceipt.com" target="_blank" rel="noopener noreferrer">Open the Page indexing report in Search Console</a> for real indexed counts.</p>'},
+ clicks:function(j){var ck=j.clicks||{};if(ck.status!=="ok")return '<div class="empty">Click counts are not available right now.</div>';return table(["Partner link","Clicks"],(ck.byLink||[]).map(function(r){return [r.link,num(r.count)]}),[1])+'<div class="sub">Per Eastern day</div>'+dayTbl(ck.byDay||[],["Date (ET)","Clicks"],function(d){return [d.date,num(d.total)]},[1])},
+ plus:function(j){var en=j.entitlements||{};if(en.status!=="ok")return '<div class="empty">Not available right now.</div>';var c=en.counts;return table(["Group","Members"],[["Active",num(c.active)],["Monthly",num(c.monthly)],["Yearly",num(c.yearly)],["1-Year Pass",num(c.pass)],["Cancelling, still active",num(c.canceledButActive)],["Expired",num(c.expired)],["All records",num(c.total)],["Test or internal hidden",num(c.internalExcluded||0)]],[1])},
+ events:function(j){var ev=j.events||{};if(ev.status!=="ok")return '<div class="empty">Not available right now.</div>';return table(["Received","Type","Plan","Amount","Customer"],(ev.events||[]).map(function(e){return [etTime(e.at),e.type,e.plan||"—",e.amount==null?"—":money(e.amount,e.currency),e.email||"—"]}),[3])},
+ failed:function(j){var st=j.stripe||{};if(st.status!=="ok")return '<div class="empty">Stripe data is not available right now.</div>';return '<div class="sub">Failed charges</div>'+table(["When","Amount","Reason","Customer"],(st.failed.recent||[]).map(function(r){return [etTime(r.at),money(r.amount,r.currency),r.reason||"—",r.email||"—"]}),[1])+'<div class="sub">Refunds</div>'+table(["When","Amount","Full","Customer"],(st.refunds||[]).map(function(r){return [etTime(r.at),money(r.amount,r.currency),r.full?"Yes":"Partial",r.email||"—"]}),[1])},
+ health:function(j){var he=j.health||{};if(he.status!=="ok")return '<div class="empty">Not available right now.</div>';return table(["Check","Result","ms"],(he.checks||[]).map(function(x){return [x.path,x.ok?"OK "+x.status:"Fail "+x.status,x.ms]}),[2])+'<p class="sub">Admin API version '+esc(he.workerVersion||"?")+'.</p>'}
+};
+async function openDrill(key){var g=GL[key]||{t:key},kind=DRILL[key];DR={key:key,kind:kind,page:1,f:"",kf:""};$("dTitle").textContent=g.t;$("drawer").className="drawer show";$("dback").className="dback show";$("drawer").setAttribute("aria-hidden","false");closePop();await paintDrill()}
+async function paintDrill(){var key=DR.key,kind=DR.kind,body=$("dBody"),pre='<div class="dmeta">'+esc(presetLabel())+' · '+(HIDE_TEST?'test and internal accounts hidden':'test and internal accounts included')+' · Eastern Time</div>'+defBlock(key);
+  if(JVK[kind]){await paintJV(pre,body);return}
+  if(DET[kind]){body.innerHTML=pre+(LASTJ?DET[kind](LASTJ):'<div class="empty">Loading…</div>');return}
+  if(kind==="sources"){body.innerHTML=pre+'<div class="empty">Loading…</div>';try{var d=await fetchJson("/api/admin/sources?days="+rangeDays());var rows=(d.rows||[]);body.innerHTML=pre+'<div class="sub">'+esc(d.from)+' to '+esc(d.to)+' (ET). Counted sessions: '+num(d.total)+'</div>'+table(["utm_source","utm_medium","utm_campaign","Referrer","Visits"],rows.map(function(r){return [r.utm_source||"—",r.utm_medium||"—",r.utm_campaign||"—",r.referrer||"—",num(r.visits)]}),[4])}catch(e){body.innerHTML=pre+'<div class="empty">Could not load: '+esc(e.message)+'</div>'}return}
+  body.innerHTML=pre+'<div class="empty">Loading…</div>';var extra=["page="+DR.page];if(DR.f)extra.push("f="+encodeURIComponent(DR.f));if(DR.kf)extra.push("kind="+encodeURIComponent(DR.kf));
+  try{var d2=await fetchJson("/api/admin/v2/"+kind+rangeQS(extra));if(d2.status!=="ok"){body.innerHTML=pre+'<div class="setup"><b>'+esc(d2.status==="needs_setup"?"Not connected yet":"Not available")+'</b><div class="sub">'+esc(d2.note||d2.error||(d2.missing||[]).join(", "))+'</div></div>';return}
+    body.innerHTML=pre+listHtml(kind,d2)}catch(e){body.innerHTML=pre+'<div class="empty">Could not load: '+esc(e.message)+'</div>'}}
+function opt(v,l,cur){return '<option value="'+esc(v)+'"'+(cur===v?' selected':'')+'>'+esc(l)+'</option>'}
+function pager(d){return '<div class="pager"><button type="button" data-pg="-1"'+(d.page<=1?' disabled':'')+'>‹ Newer</button><span>Page '+d.page+' of '+d.pages+' · '+num(d.total)+' rows</span><button type="button" data-pg="1"'+(d.page>=d.pages?' disabled':'')+'>Older ›</button></div>'}
+function listHtml(kind,d){var h='<div class="asofline">'+esc(asOfTxt(d.asOf))+(d.sample?' · sample data':'')+'</div>';
+  if(kind==="signups"){h+='<div class="flt"><label>Show <select id="dF">'+opt("","Everyone",DR.f)+opt("referred","Came via a member referral",DR.f)+opt("alerts","Job alerts on",DR.f)+opt("optin","Ticked email updates",DR.f)+'</select></label>'+(d.testHidden?'<span class="pill">'+num(d.testHidden)+' test hidden</span>':'')+'</div>';
+    h+=table(["Created (ET)","Account","Age","Interest picked","Plus","Alerts","Via referral","Last sign-in"],d.rows.map(function(r){return [etTime(r.createdAt),r.email,r.ageBand||"—",r.interest||"—",r.comp||(r.plus?(r.plus==="expired"?"Expired":r.plus):"Free"),r.alerts==="confirmed"?"On":r.alerts==="pending"?"Waiting":"Off",r.referredBy||"—",r.lastLoginAt?etTime(r.lastLoginAt):"—"]}))+pager(d)+'<p class="sub">'+esc(d.sourceNote||"")+'</p>'+(d.truncated?'<p class="sub">Only the newest 1,000 are loaded.</p>':'')}
+  else if(kind==="alerts"){var c=d.counts||{};h+='<div class="flt"><label>Show <select id="dF">'+opt("","All ("+num((c.active||0)+(c.pending||0)+(c.blocked||0)+(c.off||0)+(c.unsubscribed||0))+")",DR.f)+opt("active","Active ("+num(c.active)+")",DR.f)+opt("pending","Waiting to confirm ("+num(c.pending)+")",DR.f)+opt("blocked","Blocked ("+num(c.blocked)+")",DR.f)+opt("unsubscribed","Unsubscribed ("+num(c.unsubscribed)+")",DR.f)+opt("off","Off ("+num(c.off)+")",DR.f)+'</select></label></div>';
+    h+=table(["Account","Status","How often","Roles","Places","Confirmed","Sender last looked","Last email sent"],d.rows.map(function(r){return [r.email,r.label.split(":")[0],r.freq==="daily"?"Daily":"Weekly",num(r.roles),num(r.locations),r.confirmedAt?etTime(r.confirmedAt):"—",r.lastCheckedAt?etTime(r.lastCheckedAt):"—",r.lastSentAt?etTime(r.lastSentAt):"—"]}))+pager(d)}
+  else if(kind==="emails"){var b=d.budget||{};h+='<div class="flt"><label>Kind <select id="dKF">'+opt("","All kinds",DR.kf)+Object.keys(KIND).map(function(k){return opt(k,KIND[k],DR.kf)}).join("")+'</select></label> <label>Result <select id="dF">'+opt("","All",DR.f)+opt("sent","Sent",DR.f)+opt("error","Error",DR.f)+'</select></label></div>';
+    h+='<p class="sub">Today (UTC day): '+num(b.sentToday)+' of '+num(b.dailyCeiling)+' · this month: '+num(b.sentThisMonth)+' of '+num(b.monthlyCeiling)+'</p>';
+    h+='<div class="tw"><table><thead><tr><th>Sent (ET)</th><th>Kind</th><th>Result</th><th>To</th><th>UTC day</th><th>Delivery</th></tr></thead><tbody>'+d.rows.map(function(r){return '<tr><td>'+esc(etTime(r.createdAt))+'</td><td>'+esc(KIND[r.kind]||r.kind)+'</td><td>'+esc(r.status==="sent"?"Accepted by Resend":"Error")+'</td><td>'+esc(r.to||"—")+'</td><td>'+esc(r.utcDay)+'</td><td>'+(r.providerId?'<button type="button" class="chk" data-mid="'+esc(r.providerId)+'">Check delivery</button> <span class="dres"></span>':'<span class="sub">—</span>')+'</td></tr>'}).join("")+'</tbody></table></div>'+pager(d)+'<p class="sub">'+esc(d.note||"")+'</p>'}
+  else if(kind==="referrals"){var a=d.allTime||{};h+='<div class="stats"><div class="stat"><div class="l">Verified, all time</div><div class="v">'+num(a.verified)+'</div></div><div class="stat"><div class="l">Blocked</div><div class="v">'+num(a.blocked)+'</div></div><div class="stat"><div class="l">Counted as paid</div><div class="v">'+num(a.paidCounted)+'</div></div><div class="stat"><div class="l">Months granted</div><div class="v">'+num(a.monthRewards)+'</div></div><div class="stat"><div class="l">Lifetime granted</div><div class="v">'+num(a.lifetimeRewards)+'</div></div><div class="stat"><div class="l">Waiting for you</div><div class="v">'+num(a.pendingReview)+'</div></div></div>';
+    h+='<div class="sub">Top referrers (in range)</div>'+table(["Referrer","Code","Verified","Blocked","Paid"],(d.referrers||[]).map(function(x){return [x.email,x.code,num(x.verified),num(x.blocked),num(x.paid)]}),[2,3,4])+'<div class="sub">Every referral in range</div>'+table(["Verified (ET)","Referrer","Code","Result","First paid","Counts toward lifetime","Flag"],d.rows.map(function(r){return [etTime(r.verifiedAt),r.referrer,r.code,r.status==="verified"?"Verified":"Blocked"+(r.blockReason?" ("+r.blockReason+")":""),r.paidAt?etTime(r.paidAt)+(r.paidPlan?" · "+r.paidPlan:""):"—",r.counted?"Yes":(r.disqualified?"No ("+r.disqualified+")":"Not yet"),r.flag||"—"]}))+pager(d)}
+  return h}
+function closeDrill(){$("drawer").className="drawer";$("dback").className="dback";$("drawer").setAttribute("aria-hidden","true");DR=null}
+function syncControls(){["today","7d","30d","since","all","custom"].forEach(function(p){var b=$("p_"+p);if(b)b.className=PRESET===p?"on":""});$("testTg").checked=HIDE_TEST;MODE=PRESET==="all"?"all":"since"}
+function setPreset(p){PRESET=p;syncControls();load()}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t||!t.closest)return;
+  var inf=t.closest(".info");if(inf){ev.stopPropagation();var pp=$("pop");if(pp.className.indexOf("show")>=0&&pp.getAttribute("data-k")===inf.getAttribute("data-info")){closePop();return}pp.setAttribute("data-k",inf.getAttribute("data-info"));popFor(inf.getAttribute("data-info"),inf);return}
+  var dr=t.closest("[data-drill]");if(dr&&!t.closest("#drawer")){openDrill(dr.getAttribute("data-drill"));return}
+  var dr2=t.closest("#pop [data-drill]");if(dr2){openDrill(dr2.getAttribute("data-drill"));return}
+  var pg=t.closest("[data-pg]");if(pg&&DR){DR.page=Math.max(1,DR.page+Number(pg.getAttribute("data-pg")));paintDrill();return}
+  var ck=t.closest(".chk");if(ck){var span=ck.parentNode.querySelector(".dres");ck.disabled=true;span.textContent="Asking Resend…";fetchJson("/api/admin/v2/email-status?id="+encodeURIComponent(ck.getAttribute("data-mid"))).then(function(r){ck.disabled=false;span.textContent=r.status==="ok"?("Resend says: "+r.lastEvent):r.status==="needs_setup"?"Needs a Resend read key on the site (optional)":r.status==="needs_permission"?"Resend would not allow the lookup":"Could not check"}).catch(function(e){ck.disabled=false;span.textContent="Could not check: "+e.message});return}
+  if(t.closest("#dClose")||t.closest("#dback")){closeDrill();return}
+  if(!t.closest("#pop"))closePop()});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){closePop();if(DR)closeDrill()}else if((ev.key==="Enter"||ev.key===" ")&&ev.target&&ev.target.classList&&ev.target.classList.contains("kpi")){ev.preventDefault();openDrill(ev.target.getAttribute("data-drill"))}});
+document.addEventListener("change",function(ev){var t=ev.target;if(!t)return;if(t.id==="dF"&&DR){DR.f=t.value;DR.page=1;paintDrill()}else if(t.id==="dKF"&&DR){DR.kf=t.value;DR.page=1;paintDrill()}});
+["today","7d","30d","since","all"].forEach(function(p){$("p_"+p).addEventListener("click",function(){setPreset(p)})});
+$("p_custom").addEventListener("click",function(){var v=$("customFrom").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){banner("Pick a start date first (Eastern Time).",true);return}CUSTOM_FROM=v;setPreset("custom")});
+$("testTg").addEventListener("change",function(){HIDE_TEST=this.checked;load()});
+syncControls();
+
+/* ===== v53 additions: visitor journeys (funnels, friction, entry/exit, top pages, top paths) ===== */
+var JV=null, JVSTEPS=3, JVK={jpages:1,jflows:1,jentry:1,jfunnels:1,jfriction:1};
+GL["w-j-funnels"]={t:"Funnels: where people drop off",what:"Two paths we care about, step by step: landing, then a roadmap, then sign-up, then turning on job alerts; and landing, then pricing, then starting Plus checkout, then the thank-you page. Each step shows how many browser visits got that far and how many dropped before the next step.",from:"SkillReceipt's own journey counter (database). Steps come from page views and button clicks in the visitor's browser. The line under each funnel also shows what the accounts database or Stripe confirms for the same dates.",win:"The date range you picked, Eastern Time. Data starts the day the tracker went live.",watch:"A step counts a browser visit once if it reached that step in the date range, whether or not it did the earlier steps (the small note shows how many did them all in order in one tab). Visits are counted when a page is left, so the newest few minutes can be missing. Sign-up and checkout steps count a button press, not a finished sign-up or payment; the confirmed numbers underneath are the real ones. Your own browser and bots are never recorded."};
+GL["w-j-friction"]={t:"Friction: where people get stuck",what:"Places where visitors seem to be stuck: rage clicks (3 or more fast clicks on one spot), possible dead clicks (a link or button was clicked and nothing at all happened), JavaScript errors from our own pages, and visits to pages that do not exist (404).",from:"SkillReceipt's own journey counter (database).",win:"The date range you picked, Eastern Time.",watch:"A dead click is a guess: a slow button that works after a second looks dead, and a button that only starts a download or opens another app may too. Error text is cleaned of emails and long numbers. 404s are grouped by the page the visitor came from."};
+GL["w-j-entry"]={t:"Entry and exit pages",what:"Entry pages are where a visit starts. Exit pages are the last page of a visit, with the share of people who left from that page instead of going further.",from:"SkillReceipt's own journey counter (database).",win:"The date range you picked, Eastern Time.",watch:"A high exit rate is normal on a thank-you page and a warning on a pricing or sign-up page. A visit that ends on a page and returns later counts as an exit."};
+GL["w-j-pages"]={t:"Top pages",what:"The most viewed pages, how long people stay on them (time the page was actually visible), how far they scroll, and how often a visit ended there.",from:"SkillReceipt's own journey counter (database).",win:"The date range you picked, Eastern Time.",watch:"Views are counted when someone leaves the page, so they run slightly below the page-view count under Unique visitors. Roadmap pages (/job/...) are listed one by one here and grouped as 'Roadmap pages' in the paths."};
+GL["w-j-flows"]={t:"Top paths: common page sequences",what:"The most common runs of 2, 3 or 4 pages in a row that visitors followed in one browser tab. Roadmap, article and certification pages are grouped so one popular path is not split into hundreds.",from:"SkillReceipt's own journey counter (database).",win:"The date range you picked, Eastern Time.",watch:"Reloading a page is not counted as a step. A path is counted once per page view, so a 4-step path also adds to the 3-step and 2-step lists. Individual visit journeys appear only for visitors who turned Analytics on."};
+Object.assign(DRILL,{"w-j-funnels":"jfunnels","w-j-friction":"jfriction","w-j-entry":"jentry","w-j-pages":"jpages","w-j-flows":"jflows"});
+Object.assign(CARD_SEC,{"w-j-funnels":"@jv","w-j-friction":"@jv","w-j-entry":"@jv","w-j-pages":"@jv","w-j-flows":"@jv"});
+var PL={"/":"Home","/pricing":"Pricing and Plus","/start":"Start (quick roadmap)","/thanks":"Thank-you page","/404":"Page not found (404)","/account":"Account","/job/*":"Roadmap pages","/job":"Roadmap page","/roadmap":"Roadmap","/paths":"Career paths","/remote-jobs":"Remote jobs","/all-jobs":"All jobs","/articles/*":"Articles","/certifications/*":"Certification pages","/builder/*":"Resume builder","/(direct)":"Typed or bookmarked","(direct)":"Typed or bookmarked","/referrals":"Referrals","/privacy":"Privacy policy","/cookies":"Cookie policy"};
+function plabel(p){return PL[p]||p}
+function pcell(p){return PL[p]?PL[p]+" ("+p+")":p}
+function fsec(s){if(s==null)return "—";s=Math.round(s);return s<60?s+"s":Math.floor(s/60)+"m "+(s%60?(s%60)+"s":"")}
+var CTAN={signup:"Sign-up form sent",signin:"Sign-in form sent",alerts_subscribe:"Job alerts turned on",plus_checkout:"Plus checkout started",roadmap_search:"Roadmap search used"};
+function jvMsg(){if(!JV)return "Loading…";if(JV.status==="needs_setup")return "The accounts database is not connected to this page yet.";if(JV.status==="not_enabled")return JV.note||"Visitor journeys are not switched on yet.";if(JV.status==="error")return "Could not load: "+(JV.error||"unknown error");if(JV.status==="empty")return "No journey data yet for this range. Pages appear here a minute after someone visits and leaves a page.";return ""}
+function jtable(cols,rows,numCols,rowAttr){numCols=numCols||[];if(!rows.length)return '<div class="empty">Nothing yet.</div>';
+  return '<div class="tw"><table><thead><tr>'+cols.map(function(c,i){return '<th'+(numCols.indexOf(i)>=0?' class="n"':'')+'>'+esc(c)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r,ri){var at=rowAttr&&rowAttr(ri);return '<tr'+(at?' class="jr" tabindex="0" '+at:'')+'>'+r.map(function(c,i){return '<td'+(numCols.indexOf(i)>=0?' class="n"':'')+'>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function funnelHtml(k,f,big){var s=f.steps,top=s[0].any||s[0].strict||0,h='<div class="fn"><div class="fnt">'+esc(f.title)+'</div>',cf=f.confirmed||{};
+  s.forEach(function(st,i){var n=st.any,w=top?Math.max(2,Math.round(n/top*100)):0,prev=i?s[i-1].any:null,drop=(prev&&i)?Math.max(0,prev-n):null;
+    h+='<div class="fnr"><div class="fnl">'+(i+1)+'. '+esc(st.label)+'</div><div class="fnn"><b>'+num(n)+'</b>'+(top?'<span>'+pct(n/top)+'</span>':'')+'</div><div class="fnb"><i style="width:'+w+'%"></i></div></div>';
+    if(i&&prev!=null)h+='<div class="fnd">'+(prev?'↳ '+(n>prev?'no drop (more reached this step than the one before)':num(drop)+' dropped here ('+pct(drop/prev)+' of the step before)'):'')+(st.strict<st.any?' · '+num(st.strict)+' did every step in order in one tab':'')+'</div>';
+    if(k==="a"&&f.confirmed&&i===2)h+='<div class="fnd fnc">Accounts created (confirmed in the accounts database): <b>'+(cf.accounts==null?'not available':num(cf.accounts))+'</b></div>';
+    if(k==="a"&&f.confirmed&&i===3)h+='<div class="fnd fnc">Confirmed job alerts (confirmed in the accounts database): <b>'+(cf.alerts==null?'not available':num(cf.alerts))+'</b></div>'});
+  return h+'</div>'}
+function funnelNotes(JVd){var a=(JVd.funnels||{}).a||{},c=a.confirmed||{},st=(LASTJ&&LASTJ.stripe)||{},fn=st.funnel,n='';
+  var A='<p class="sub">Confirmed in the accounts database for the same dates: '+(c.accounts==null?'not available':num(c.accounts)+' new account'+(c.accounts===1?'':'s'))+' and '+(c.alerts==null?'not available':num(c.alerts)+' confirmed job-alert subscription'+(c.alerts===1?'':'s'))+' (test and internal accounts hidden).</p>';
+  var B='<p class="sub">'+(st.status==="ok"&&fn?'Confirmed by Stripe for the same dates: '+num(fn.opened)+' checkout page'+(fn.opened===1?'':'s')+' opened, '+num(fn.completed)+' completed ('+pct(fn.conversion)+').':'Stripe numbers are not available right now.')+' The "thank-you" step only counts people who come back to the site after paying, so Stripe\'s number is the real one.</p>';
+  return {a:A,b:B}}
+function journeyCards(){var ids=["jhead","w-j-funnels","w-j-friction","w-j-entry","w-j-pages","w-j-flows"],el={};ids.forEach(function(i){el[i]=$(i)});if(!el.jhead)return;
+  var msg=jvMsg(),ok=JV&&JV.status==="ok";
+  var bud=JV&&JV.budget?JV.budget:null,cov=JV&&JV.coverage?JV.coverage:null;
+  el.jhead.innerHTML='<div class="jh"><h2>Visitor journeys</h2><p>Where people go on SkillReceipt and where they get stuck. First-party and anonymous: no cookie, no IP address, no typed text. Visits are counted when a page is left, so the newest minutes can be missing. '+(cov&&cov.firstDay?'Tracking data starts '+esc(shortDate(cov.firstDay))+' (ET). ':'')+(bud?'Safety limit today: '+num(bud.viewsToday)+' of '+num(bud.viewCeiling)+' journey page views. ':'')+(JV&&JV.window&&JV.window.clipped?'Ranges longer than '+JV.window.retentionDays+' days are shortened to that. ':'')+'</p></div>';
+  if(!ok){ids.slice(1).forEach(function(id){el[id].innerHTML=head(GL[id].t)+'<div class="setup"><b>'+esc(msg)+'</b></div>'});return}
+  var L=SL(),F=JV.funnels,nt=funnelNotes(JV);
+  el["w-j-funnels"].innerHTML=head(GL["w-j-funnels"].t+" · "+L)+(F?'<div class="two"><div>'+funnelHtml("a",F.a)+nt.a+'</div><div>'+funnelHtml("b",F.b)+nt.b+'</div></div><p class="sub">Each step counts a browser visit once if it reached that step at any point in the date range (not necessarily in order). The small note under a step shows how many did every step in order in one tab. "Details" shows each day.</p>':'<div class="empty">No funnel data yet.</div>');
+  var fr=JV.friction||{totals:{rage:0,err:0,dead:0,nf:0},pages:[]},t=fr.totals;
+  var stat=function(k,l,v){return '<div class="stat" data-jk="'+k+'" role="button" tabindex="0"><div class="l">'+esc(l)+'</div><div class="v">'+num(v)+'</div></div>'};
+  el["w-j-friction"].innerHTML=head(GL["w-j-friction"].t+" · "+L)+'<div class="stats">'+stat("rage","Rage clicks",t.rage)+stat("err","JavaScript errors",t.err)+stat("dead","Possible dead clicks",t.dead)+stat("nf","404 hits",t.nf)+'</div>'
+    +jtable(["Page","Rage","Errors","Dead","404s from here","Per 100 views"],fr.pages.map(function(p){return [pcell(p.path),num(p.rage),num(p.err),num(p.dead),num(p.nf),p.per100==null?"—":p.per100]}),[1,2,3,4,5],function(i){return 'data-jfp="'+esc(fr.pages[i].path)+'"'})
+    +'<p class="sub">Click a number for the details, or a page to see what happened there.</p>';
+  var en=JV.entry||[],ex=JV.exit||[];
+  el["w-j-entry"].innerHTML=head(GL["w-j-entry"].t+" · "+L)+'<div class="two"><div><div class="sub">Where visits start</div>'+jtable(["Page","Visits","Share"],en.map(function(r){return [pcell(r.path),num(r.entries),pct(r.share)]}),[1,2],function(i){return 'data-jp="'+esc(en[i].path)+'"'})+'</div><div><div class="sub">Where visits end</div>'+jtable(["Page","Exits","Exit rate"],ex.map(function(r){return [pcell(r.path),num(r.exits),pct(r.exitRate)]}),[1,2],function(i){return 'data-jp="'+esc(ex[i].path)+'"'})+'</div></div>';
+  var pg=JV.pages||[];
+  el["w-j-pages"].innerHTML=head(GL["w-j-pages"].t+" · "+L)+jtable(["Page","Views","Avg time","Scroll","Exit rate"],pg.map(function(r){return [pcell(r.path),num(r.views),fsec(r.avgTime),r.avgScroll==null?"—":r.avgScroll+"%",pct(r.exitRate)]}),[1,2,3,4],function(i){return 'data-jp="'+esc(pg[i].path)+'"'})+'<p class="sub">'+num(JV.totals.pages)+' pages in this range. Click a page for its trend, where visitors came from and where they went next.</p>';
+  var fl=(JV.flows||{})[JVSTEPS]||[],mx=Math.max.apply(null,fl.map(function(x){return x.n}).concat([1]));
+  el["w-j-flows"].innerHTML=head(GL["w-j-flows"].t+" · "+L)+'<div class="seg" role="group" aria-label="Path length">'+[2,3,4].map(function(n){return '<button type="button" data-jsteps="'+n+'"'+(n===JVSTEPS?' class="on"':'')+'>'+n+' steps</button>'}).join("")+'</div>'
+    +(fl.length?'<div class="flw">'+fl.map(function(x){return '<div class="flr"><div class="flh"><div class="flp">'+x.steps.map(function(s){return '<span>'+esc(plabel(s))+'</span>'}).join('<em>›</em>')+'</div><b>'+num(x.n)+'</b></div><div class="flb"><i style="width:'+Math.max(3,Math.round(x.n/mx*100))+'%"></i></div></div>'}).join("")+'</div>':'<div class="empty">No '+JVSTEPS+'-step paths yet.</div>')+'<p class="sub">Click "Details" for the full list and recent visit journeys.</p>'}
+function jvExtra(extra){return rangeQS(extra)}
+async function paintJV(pre,body){var kind=DR.kind;body.innerHTML=pre+'<div class="empty">Loading…</div>';
+  try{
+    if(kind==="jpages"){
+      if(DR.sel){var d=await fetchJson("/api/admin/v2/journey/pages"+jvExtra(["path="+encodeURIComponent(DR.sel)]));if(d.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d);return}var x=d.detail;$("dTitle").textContent=plabel(x.path)+" ("+x.path+")";
+        body.innerHTML=pre+'<p><button type="button" class="more" data-jback="1">‹ All pages</button></p>'+jmeta(d)+'<div class="stats"><div class="stat"><div class="l">Views</div><div class="v">'+num(x.views)+'</div></div><div class="stat"><div class="l">Visits that started here</div><div class="v">'+num(x.entries)+'</div></div><div class="stat"><div class="l">Avg time on page</div><div class="v">'+fsec(x.avgTime)+'</div></div><div class="stat"><div class="l">Avg scroll</div><div class="v">'+(x.avgScroll==null?"—":x.avgScroll+"%")+'</div></div><div class="stat"><div class="l">Exit rate</div><div class="v">'+pct(x.exitRate)+'</div></div></div>'
+          +(x.byDay.length>1?'<div class="sub">Views per day</div>'+lineChart([{name:"Views",values:x.byDay.map(function(r){return r.views})}],x.byDay.map(function(r){return shortDate(r.day)}),{h:120,label:"Views per day"}):'')
+          +'<div class="two"><div><div class="sub">Came from</div>'+jtable(["Page","Times"],x.cameFrom.map(function(r){return [pcell(r.path),num(r.n)]}),[1])+'</div><div><div class="sub">Went next</div>'+jtable(["Page","Times"],x.wentTo.map(function(r){return [pcell(r.path),num(r.n)]}),[1])+'</div></div><p class="sub">Roadmap, article and certification pages are grouped in the came-from and went-next lists.</p>';return}
+      var d2=await fetchJson("/api/admin/v2/journey/pages"+jvExtra(["limit=200"]));if(d2.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d2);return}$("dTitle").textContent=GL["w-j-pages"].t;
+      body.innerHTML=pre+jmeta(d2)+jtable(["Page","Views","Visits started","Avg time","Scroll","Exit rate"],d2.rows.map(function(r){return [pcell(r.path),num(r.views),num(r.entries),fsec(r.avgTime),r.avgScroll==null?"—":r.avgScroll+"%",pct(r.exitRate)]}),[1,2,3,4,5],function(i){return 'data-jp="'+esc(d2.rows[i].path)+'"'})+'<p class="sub">Click a page for its daily trend. Top 200 pages.</p>';return}
+    if(kind==="jflows"){var d3=await fetchJson("/api/admin/v2/journey/flows"+jvExtra(["steps="+JVSTEPS,"limit=100"]));if(d3.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d3);return}
+      var rows=d3.rows,q=(DR.q||"").toLowerCase();if(q)rows=rows.filter(function(r){return r.steps.join(" ").toLowerCase().indexOf(q)>=0||r.steps.map(plabel).join(" ").toLowerCase().indexOf(q)>=0});
+      body.innerHTML=pre+jmeta(d3)+'<div class="flt"><span class="seg" role="group">'+[2,3,4].map(function(n){return '<button type="button" data-jsteps="'+n+'"'+(n===JVSTEPS?' class="on"':'')+'>'+n+' steps</button>'}).join("")+'</span><label>Page contains <input id="jfq" value="'+esc(DR.q||"")+'" placeholder="e.g. pricing" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></label></div>'
+        +jtable(["#","Path","Times"],rows.map(function(r,i){return [i+1,r.steps.map(plabel).join(" › "),num(r.n)]}),[0,2])
+        +'<div class="sub" style="margin-top:14px">Recent visit journeys (only visitors who turned Analytics on; kept 30 days)</div>'+jtable(["Started (ET)","Pages","Path","Time","Reached","Trouble"],d3.recent.map(function(r){var rs=[];for(var b=0;b<8;b++)if(r.steps&(1<<b))rs.push(["Landed","Roadmap","Sign-up","Alerts","Landed","Pricing","Checkout","Thank-you"][b]+(b<4?" (A)":" (B)"));return [etTime(r.at),num(r.pv),(r.trail||[]).map(plabel).join(" › "),fsec(r.dur),rs.slice(1).join(", ")||"—",(r.errs?r.errs+" error":"")+(r.rage?(r.errs?", ":"")+r.rage+" rage":"")+(r.dead?((r.errs||r.rage)?", ":"")+r.dead+" dead":"")||"—"]}))
+        +'<p class="sub">Each row is one browser tab session with a random id that is not linked to a person, an account or the unique-visitor hash.</p>';
+      var fq=$("jfq");if(fq&&DR.q){fq.focus();fq.setSelectionRange(fq.value.length,fq.value.length)}return}
+    if(kind==="jentry"){var d4=await fetchJson("/api/admin/v2/journey/entryexit"+jvExtra());if(d4.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d4);return}
+      body.innerHTML=pre+jmeta(d4)+'<div class="sub">Where visits start</div>'+jtable(["Page","Visits started","Share","All views"],d4.entry.map(function(r){return [pcell(r.path),num(r.entries),pct(r.share),num(r.views)]}),[1,2,3],function(i){return 'data-jp="'+esc(d4.entry[i].path)+'"'})+'<div class="sub">Where visits end</div>'+jtable(["Page","Exits","Views","Exit rate"],d4.exit.map(function(r){return [pcell(r.path),num(r.exits),num(r.views),pct(r.exitRate)]}),[1,2,3],function(i){return 'data-jp="'+esc(d4.exit[i].path)+'"'});return}
+    if(kind==="jfunnels"){var d5=await fetchJson("/api/admin/v2/journey/funnels"+jvExtra());if(d5.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d5);return}var nt=funnelNotes(d5),F=d5.funnels;
+      var dayTbl=function(k){return jtable(["Day (ET)"].concat(F[k].steps.map(function(s){return s.label})),d5.byDay.slice().reverse().map(function(d){return [shortDate(d.day)].concat(F[k].steps.map(function(s){var x=(d.steps||{})[s.key];return x?num(x.any):"0"}))}),[1,2,3,4])};
+      body.innerHTML=pre+jmeta(d5)+'<div class="two"><div>'+funnelHtml("a",F.a)+nt.a+'</div><div>'+funnelHtml("b",F.b)+nt.b+'</div></div><div class="sub">'+esc(F.a.title)+' per day (in-order counts)</div>'+dayTbl("a")+'<div class="sub">'+esc(F.b.title)+' per day (in-order counts)</div>'+dayTbl("b")+'<p class="sub">In-order means the visit reached every earlier step first. "Landed" counts every browser visit that started in the range.</p>';return}
+    if(kind==="jfriction"){var fk=DR.fk||"rage";var d6=await fetchJson("/api/admin/v2/journey/friction"+jvExtra(["kind="+fk,"limit=100"]));if(d6.status!=="ok"){body.innerHTML=pre+jvDrillMsg(d6);return}
+      var T={rage:["Rage clicks","Where","What was clicked"],err:["JavaScript errors","Page","Error (cleaned)"],dead:["Possible dead clicks","Where","What was clicked"],nf:["404 hits","Came from","Missing address"]},tab=function(k,l,n){return '<button type="button" data-jkind="'+k+'"'+(k===fk?' class="on"':'')+'>'+esc(l)+' ('+num(n)+')</button>'};
+      var rows=d6.rows||[];if(DR.fp)rows=rows.filter(function(r){return r.path===DR.fp});
+      body.innerHTML=pre+jmeta(d6)+'<div class="flt"><span class="seg" role="group">'+tab("rage","Rage",d6.totals.rage)+tab("err","Errors",d6.totals.err)+tab("dead","Dead",d6.totals.dead)+tab("nf","404",d6.totals.nf)+'</span>'+(DR.fp?'<span class="pill">Page: '+esc(plabel(DR.fp))+'</span> <button type="button" class="more" data-jfp="">Show all pages</button>':'')+'</div>'
+        +jtable([T[fk][1],T[fk][2],"Times","Page views"],rows.map(function(r){return [pcell(r.path),r.detail||"—",num(r.n),r.views?num(r.views):"—"]}),[2,3])+(fk==="dead"?'<p class="sub">A dead click is a guess: the click changed nothing on the page for about 0.8 seconds. Slow buttons can look dead.</p>':'')+(fk==="nf"?'<p class="sub">Fix these by adding a redirect or correcting the link on the page it came from.</p>':'');return}
+  }catch(e){body.innerHTML=pre+'<div class="empty">Could not load: '+esc(e.message)+'</div>'}}
+function jmeta(d){return '<div class="asofline">'+esc(asOfTxt(d.asOf))+(d.sample?' · sample data':'')+(d.window&&d.window.clipped?' · limited to the last '+d.window.retentionDays+' days':'')+'</div>'}
+function jvDrillMsg(d){return '<div class="setup"><b>'+esc(d.status==="not_enabled"?"Not switched on yet":d.status==="needs_setup"?"Not connected yet":"Not available")+'</b><div class="sub">'+esc(d.note||d.error||(d.missing||[]).join(", "))+'</div></div>'}
+async function fetchJV(){try{return await fetchJson("/api/admin/v2/journey/overview"+rangeQS())}catch(e){return {status:"error",error:e.message}}}
+function openJ(key,o){o=o||{};DR={key:key,kind:DRILL[key],page:1,f:"",kf:"",sel:o.sel||"",fk:o.fk||"",fp:o.fp||"",q:""};$("dTitle").textContent=(GL[key]||{t:key}).t;$("drawer").className="drawer show";$("dback").className="dback show";$("drawer").setAttribute("aria-hidden","false");closePop();return paintDrill()}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t||!t.closest)return;
+  var a=t.closest("[data-jp]");if(a){ev.stopPropagation();if(t.closest("#drawer")&&DR&&DR.kind==="jpages"){DR.sel=a.getAttribute("data-jp");paintDrill()}else openJ("w-j-pages",{sel:a.getAttribute("data-jp")});return}
+  var b=t.closest("[data-jback]");if(b){ev.stopPropagation();DR.sel="";paintDrill();return}
+  var s=t.closest("[data-jsteps]");if(s){ev.stopPropagation();JVSTEPS=+s.getAttribute("data-jsteps");if(DR&&DR.kind==="jflows"&&t.closest("#drawer"))paintDrill();else journeyCards();return}
+  var k=t.closest("[data-jk]");if(k){ev.stopPropagation();openJ("w-j-friction",{fk:k.getAttribute("data-jk")});return}
+  var fp=t.closest("[data-jfp]");if(fp){ev.stopPropagation();var pth=fp.getAttribute("data-jfp");if(t.closest("#drawer")&&DR&&DR.kind==="jfriction"){DR.fp=pth;paintDrill()}else{var first=((JV&&JV.friction&&JV.friction.pages)||[]).filter(function(p){return p.path===pth})[0];var fk0=first?(["rage","err","dead","nf"].sort(function(x,y){return first[y]-first[x]})[0]):"rage";openJ("w-j-friction",{fk:fk0,fp:pth})}return}
+  var jk=t.closest("[data-jkind]");if(jk){ev.stopPropagation();DR.fk=jk.getAttribute("data-jkind");paintDrill();return}
+},true);
+document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var t=ev.target;if(t&&t.classList&&(t.classList.contains("jr")||t.hasAttribute("data-jk"))){ev.preventDefault();t.click()}});
+document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.id==="jfq"&&DR&&DR.kind==="jflows"){DR.q=t.value;clearTimeout(window.__jfqT);window.__jfqT=setTimeout(paintDrill,250)}});
+
+renderStatic();load();schedule();
+})();
+</script>
+<script>
+/* v39 (P0-4 Fix A): visits by utm_source / utm_campaign / referrer host, last 7 days (first page view of a session only). */
+(function(){
+"use strict";
+var el=document.getElementById("w-sources"); if(!el) return;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(n){return (Number(n)||0).toLocaleString("en-US")}
+function tbl(cols,rows){if(!rows.length)return '<div class="empty">Nothing yet.</div>';return '<div class="tw"><table><thead><tr>'+cols.map(function(c,i){return '<th'+(i===cols.length-1?' class="n"':'')+'>'+esc(c)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===r.length-1?' class="n"':'')+'>'+esc(c)+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function render(d){
+  var h='<div class="ch"><h2>Where visits came from · last '+esc(d.days||7)+' days</h2><span></span></div>';
+  if(d.tableMissing){el.innerHTML=h+'<div class="empty">'+esc(d.note||"Source table not set up yet.")+'</div>';return}
+  h+='<p class="sub">First page view of each browser session only, '+esc(d.from)+' to '+esc(d.to)+' (Eastern Time). Counted sessions: '+num(d.total)+'. Referrer = the linking site’s domain only. UTM values are lowercased, max 64 characters.</p>';
+  h+='<div class="two"><div><div class="sub">By utm_source</div>'+tbl(["utm_source","Visits"],(d.bySource||[]).map(function(r){return [r.key,num(r.visits)]}))+'</div>';
+  h+='<div><div class="sub">By referrer host</div>'+tbl(["Referrer","Visits"],(d.byReferrer||[]).map(function(r){return [r.key,num(r.visits)]}))+'</div></div>';
+  h+='<div class="sub">By utm_source / utm_campaign</div>'+tbl(["Source / campaign","Visits"],(d.byCampaign||[]).map(function(r){return [r.key,num(r.visits)]}));
+  h+='<details><summary class="sub">All combinations</summary>'+tbl(["utm_source","utm_medium","utm_campaign","Referrer","Visits"],(d.rows||[]).map(function(r){return [r.utm_source||"—",r.utm_medium||"—",r.utm_campaign||"—",r.referrer||"—",num(r.visits)]}))+'</details>';
+  el.innerHTML=h;
+}
+fetch("/api/admin/sources?days=7",{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.error||("HTTP "+r.status));return j})})
+  .then(render)
+  .catch(function(e){el.innerHTML='<div class="ch"><h2>Where visits came from · last 7 days</h2><span></span></div><div class="empty">Could not load visit sources: '+esc(e.message)+'</div>'});
+})();
+</script>
+</body>
+</html>

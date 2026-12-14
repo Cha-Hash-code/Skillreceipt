@@ -1,0 +1,6 @@
+# v89: Work for yourself / Go independent was merged into Make money yourself / Go independent (/make-money).
+# 301 = permanent. independent.html is also a small redirect page, as a fallback if this file is not applied.
+/independent          /make-money?type=indie          301
+/independent/         /make-money?type=indie          301
+/independent.html     /make-money?type=indie          301
+/independent/:slug    /make-money?type=indie&i=:slug  301

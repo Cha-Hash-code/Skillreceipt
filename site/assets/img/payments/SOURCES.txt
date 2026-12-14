@@ -1,0 +1,40 @@
+SkillReceipt payment-method badges
+==================================
+
+Used only to show which payment methods may appear at Stripe checkout.
+These marks are trademarks of their owners. Use does not imply
+endorsement or sponsorship. Artwork is self-hosted; do not hotlink.
+
+1) Card and wallet badges (Visa, Mastercard, American Express, Discover,
+   Apple Pay, Google Pay, Cash App Pay, Klarna)
+   Source: activemerchant/payment_icons
+   https://github.com/activemerchant/payment_icons
+   Commit: f9901207f6b74ab5c590dce49047b044b9c0d9e6 (2026-11-20)
+   Directory: app/assets/images/payment_icons/
+   Files used (renamed only; artwork unmodified):
+     visa.svg              -> visa.svg
+     master.svg            -> mastercard.svg
+     american_express.svg  -> amex.svg
+     discover.svg          -> discover.svg
+     apple_pay.svg         -> apple-pay.svg
+     google_pay.svg        -> google-pay.svg
+     cashapppay.svg        -> cash-app-pay.svg
+     klarna.svg            -> klarna.svg
+   License: MIT, Copyright 2015 Shopify Inc (see LICENSE-payment-icons.txt)
+
+2) Link (Stripe)
+   Official lockup: stripe/stripe-ios
+   https://github.com/stripe/stripe-ios
+   Commit: c84bb9455f1d7111d3ebe51ed646fdc80c81bd88 (2026-11-25)
+   File: StripePaymentSheet/StripePaymentSheet/Resources/StripePaymentSheet.xcassets/Link/link_logo.imageset/Light.svg
+   License: MIT, Copyright (c) 2011- Stripe, Inc. (see LICENSE-stripe-ios.txt)
+   Display of Link marks to indicate that Link is accepted is also subject
+   to Stripe’s Marks Usage Terms (https://stripe.com/legal/marks) and
+   Link Terms (https://stripe.com/legal/link).
+   link.svg places that official lockup, unaltered, inside a 50x24 rounded
+   card frame matching the payment_icons chrome so the strip is uniform.
+   The frame is original to SkillReceipt.
+
+Do not modify the marks themselves (no recoloring, no stretching, no
+cropping of the artwork). Keep this folder’s license files with any
+redistribution of the badges.

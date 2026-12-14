@@ -1,0 +1,16 @@
+# Secrets: never commit
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+secrets/
+.wrangler/
+# Build and tooling output
+node_modules/
+*.zip
+*.log
+.DS_Store

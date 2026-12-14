@@ -1,0 +1,85 @@
+# v62: site-wide HTTPS/security headers (approved by the owner, Dec 3, 2026 4:09 PM ET).
+# HSTS ramp (see DEPLOY-V62.md): 86400 (1 day) now; raise to 604800 (1 week), then 15552000 (6 months) only after each step is clean. No includeSubDomains, no preload.
+# Cloudflare merges every matching rule into one comma-joined value, so rules below that already set the same header first DETACH it ("! Name"), then set their own value.
+# No Content-Security-Policy on purpose: Meta/TikTok pixels, AdSense, Supabase and Sovrn load further hosts that cannot be listed accurately offline.
+/*
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/admin
+  ! X-Frame-Options
+  ! Referrer-Policy
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+/admin.html
+  ! X-Frame-Options
+  ! Referrer-Policy
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+/llms.txt
+  ! X-Content-Type-Options
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
+
+/2cb45cf4fe85ed84a9a8519662fa49f5.txt
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+
+# v58: versioned static assets (every HTML/JS reference carries ?v=<token>; bump the token whenever one of these files changes)
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/titles.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/jobs-data.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/certs.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/independent.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/money-guides.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/money-members.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/money-cats.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/firststep.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/email-sample.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/future-roadmaps.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# v61/v63: explainer video (token is on the URL, so immutable is safe)
+/assets/hiw/how-it-works-16x9.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/hiw/how-it-works-1x1.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
