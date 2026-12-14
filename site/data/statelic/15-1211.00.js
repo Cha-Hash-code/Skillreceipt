@@ -1,0 +1,2 @@
+/* SkillReceipt v29 per-state license rows for 15-1211.00. Source: CareerOneStop License Finder flat export (file dated 2024-10-14, downloaded 2026-11-22); same relevance filter as data/jobs-data.js. Built by gen_statelic.py.  v67: Florida Telehealth row (lic #0534325) removed; it is not a license for this occupation.*/
+(window.SR_SL=window.SR_SL||{})["15-1211.00"]={"v":[],"a":[],"s":{},"f":[],"x":{}};
